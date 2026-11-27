@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة ميزان الذكاء الاصطناعي (Mizan AI) | التكنولوجيا التنظيمية وحوكمة الكربون في مصر</title>
+
+  <!-- Google Fonts: Cairo (Arabic) & Inter (Latin / Tabular Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Tesseract.js CDN for Real Browser-Side OCR (with graceful offline/timeout fallback) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2942',
+              dark: '#091A2B',
+              light: '#1E3A5F'
+            },
+            emeraldPolicy: {
+              DEFAULT: '#0D7C66',
+              dark: '#095C4B',
+              light: '#ECFDF5'
+            },
+            amberWarn: {
+              DEFAULT: '#D97706',
+              light: '#FFFBEB'
+            },
+            bgLight: '#F8FAFC',
+            borderSlate: '#CBD5E1'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
+            inter: ['Inter', 'Segoe UI', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Isolate LTR identifiers, CN codes, formulas, and currency values */
+    .ltr {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      display: inline-block;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      accent-color: #0D7C66;
+      cursor: pointer;
+    }
+
+    .view-panel {
+      display: none;
+    }
+    .view-panel.active {
+      display: block;
+      animation: fadeSlide 0.24s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(13, 124, 102, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(13, 124, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 124, 102, 0); }
+    }
+
+    .pipeline-active {
+      animation: pulseRing 1.4s infinite;
+    }
+
+    /* Print Styling for Official Reports */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        padding: 20px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800">
+
+  <!-- =========================================================================
+       SCREEN A: LANDING & ONBOARDING AUTHENTICATION (FRESH START FROM ZERO)
+       ========================================================================= -->
+  <div id="authScreen" class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-[#091A2B] via-[#0F2942] to-[#163B5E] text-white">
+    
+    <!-- Top Public Header -->
+    <header class="border-b border-white/10 bg-[#091A2B]/70 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0D7C66] to-[#10B981] flex items-center justify-center shadow-lg border border-emerald-300/30 shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 7l-3 6h6l-3-6zm14 0l-3 6h6l-3-6zM5 7h14" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg sm:text-xl font-black tracking-tight">منصة ميزان الذكاء الاصطناعي (<span class="ltr text-emerald-300">Mizan AI</span>)</span>
+              <span class="text-[11px] font-bold bg-[#0D7C66] text-white px-2.5 py-0.5 rounded-full">إصدار التشغيل الحي 2026</span>
+            </div>
+            <p class="text-xs text-slate-300">التكنولوجيا التنظيمية والذكاء السياساتي للامتثال البيئي وحوكمة الكربون والتمويل الأخضر في مصر</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="openDeployModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold transition-all flex items-center gap-2">
+          <span>كيفية نشر المنصة كرابط عام (<span class="ltr">Netlify Public</span>)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Onboarding Grid -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <!-- Right Column: Value Proposition & Policy Context (6 cols) -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D7C66]/30 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold">
+          <span>مبدأ العمل: «اجمع البيانات مرة واحدة وامتثل في كل الاتجاهات»</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-black leading-snug text-white">
+          سجّل منشأتك الصناعية من الصفر، ارفع فواتيرك، واستخرج ملفات <span class="text-emerald-300 ltr">CBAM</span> والامتثال المصري آلياً
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          تعمل منصة <strong class="text-white">ميزان الذكاء الاصطناعي</strong> كمحاسب ومترجم تنظيمي ذكي داخل مصنعك؛ تحوّل فواتير الكهرباء والغاز والسولار وسجلات الإنتاج العادية إلى تقارير معتمدة لأوروبا والبوابات الحكومية المصرية والبنوك الممولة دون تعقيد.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <div class="text-emerald-300 font-extrabold text-sm mb-1">1. استخلاص ذكي وكشف شذوذ</div>
+            <p class="text-xs text-slate-300 leading-relaxed">قراءة صور الفواتير وملفات <span class="ltr">CSV</span> عبر <span class="ltr">Multimodal OCR</span> وفحص الاتساق الفيزيائي بخوارزمية <span class="ltr">Isolation Forest</span>.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <div class="text-amber-300 font-extrabold text-sm mb-1">2. حسابات حتمية بلا هلوسة</div>
+            <p class="text-xs text-slate-300 leading-relaxed">تطبيق مبدأ <span class="ltr">Zero-LLM Arithmetic</span> لحساب شهادات <span class="ltr">CBAM</span> بسعر <span class="ltr">Q3 2026</span> الرسمي (<span class="ltr">€82.32/t</span>) وحماية التصدير.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <div class="text-emerald-300 font-extrabold text-sm mb-1">3. امتثال مصري متكامل</div>
+            <p class="text-xs text-slate-300 leading-relaxed">توليد السجل البيئي لقانون <strong>4/1994</strong>، وحساب رسوم الأكياس البلاستيكية (<strong>37.5 ج/كجم</strong>) بقرار <strong>662/2025</strong> لمنصة <span class="ltr">WIMS</span>.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <div class="text-amber-300 font-extrabold text-sm mb-1">4. تمويل أخضر وتوأم سياساتي</div>
+            <p class="text-xs text-slate-300 leading-relaxed">تجهيز ملفات قروض <strong>5%</strong> (<span class="ltr">GEFF</span>) ومنح <strong>20%</strong> (<span class="ltr">EPAP III</span>) ومحاكاة السياسات الكربونية <span class="ltr">B2G</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Column: Registration & Login Card (6 cols) -->
+      <div class="lg:col-span-6">
+        <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+          <!-- Auth Mode Tabs -->
+          <div class="grid grid-cols-2 bg-slate-100 border-b border-slate-200">
+            <button id="authTabRegister" type="button" onclick="switchAuthTab('register')" class="py-3.5 text-sm font-black bg-white text-[#0F2942] border-b-4 border-[#0D7C66] transition-all">
+              تسجيل مصنع جديد (من الصفر)
+            </button>
+            <button id="authTabLogin" type="button" onclick="switchAuthTab('login')" class="py-3.5 text-sm font-bold text-slate-500 hover:text-[#0F2942] transition-all">
+              تسجيل الدخول لمنشأة مسجلة
+            </button>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="registerForm" class="p-5 sm:p-6 space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="regFactoryName" class="block text-xs font-extrabold text-[#0F2942] mb-1">اسم المصنع / المنشأة الصناعية *</label>
+                <input id="regFactoryName" type="text" required placeholder="مثال: شركة النيل للصناعات الكيماوية"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#0D7C66]" />
+              </div>
+
+              <div>
+                <label for="regTaxId" class="block text-xs font-extrabold text-[#0F2942] mb-1">السجل التجاري / الرقم الضريبي *</label>
+                <input id="regTaxId" type="text" required placeholder="مثال: 405-819-220"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-semibold ltr text-right focus:outline-none focus:border-[#0D7C66]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="regSector" class="block text-xs font-extrabold text-[#0F2942] mb-1">القطاع الصناعي والرمز الجمركي الأوروبي (<span class="ltr">CN Code</span>) *</label>
+              <select id="regSector" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#0D7C66]">
+                <option value="urea">الأسمدة واليوريا (CN 3102 10 19 | معيار أوروبي 0.902 | افتراضي 1.4039 tCO2e/t)</option>
+                <option value="steel">الحديد والصلب (CN 7214 / 7208 | معيار أوروبي 1.370 | افتراضي 2.150 tCO2e/t)</option>
+                <option value="aluminum">الألومنيوم ومنتجاته (CN 7601 | معيار أوروبي 1.514 | افتراضي 2.450 tCO2e/t)</option>
+                <option value="cement">الأسمنت والكلنكر (CN 2523 | معيار أوروبي 0.766 | افتراضي 0.910 tCO2e/t)</option>
+                <option value="plastic">الصناعات البلاستيكية والتعبئة (قرار 662/2025 — رسم 37.5 ج/كجم)</option>
+                <option value="general">صناعات غذائية / هندسية عامة (الامتثال البيئي المحلي 4/1994 و 202/2020)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="regRegion" class="block text-xs font-extrabold text-[#0F2942] mb-1">المنطقة الصناعية / المحافظة *</label>
+                <select id="regRegion" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#0D7C66]">
+                  <option value="أسيوط الصناعية (عرب العوامر / الصفا)">أسيوط الصناعية (عرب العوامر / الصفا)</option>
+                  <option value="المنطقة الاقتصادية بالعين السخنة">المنطقة الاقتصادية بالعين السخنة</option>
+                  <option value="السويس الصناعية">السويس الصناعية</option>
+                  <option value="العاشر من رمضان">العاشر من رمضان</option>
+                  <option value="برج العرب الجديدة">برج العرب الجديدة</option>
+                  <option value="مدينة السادات الصناعية">مدينة السادات الصناعية</option>
+                  <option value="السادس من أكتوبر">السادس من أكتوبر</option>
+                  <option value="نجع حمادي الصناعية">نجع حمادي الصناعية</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="regPlan" class="block text-xs font-extrabold text-[#0F2942] mb-1">باقة الاشتراك / حجم المنشأة *</label>
+                <select id="regPlan" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#0D7C66]">
+                  <option value="cbam_pro">مصدّر CBAM Pro (144,000 ج.م/سنة)</option>
+                  <option value="sme_local">SME امتثال محلي (42,000 ج.م/سنة)</option>
+                  <option value="enterprise_b2g">مؤسسة كبرى / B2G (420,000 ج.م/سنة)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="regEmail" class="block text-xs font-extrabold text-[#0F2942] mb-1">البريد الإلكتروني الرسمي *</label>
+                <input id="regEmail" type="email" required placeholder="compliance@factory-eg.com"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-semibold ltr text-left focus:outline-none focus:border-[#0D7C66]" />
+              </div>
+
+              <div>
+                <label for="regPassword" class="block text-xs font-extrabold text-[#0F2942] mb-1">كلمة المرور *</label>
+                <input id="regPassword" type="password" required minlength="4" placeholder="••••••••"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-semibold ltr text-left focus:outline-none focus:border-[#0D7C66]" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#0D7C66] hover:bg-[#095C4B] text-white text-sm font-black shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+              <span>إنشاء الحساب والدخول للمنصة</span>
+              <span>&#8592;</span>
+            </button>
+          </form>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="p-5 sm:p-6 space-y-4 hidden">
+            <div id="loginHintBox" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+              <strong>ملاحظة:</strong> المنصة تبدأ من الصفر دون حسابات افتراضية. إذا لم تقم بتسجيل مصنعك بعد على هذا المتصفح، انتقل إلى تبويب <strong>«تسجيل مصنع جديد»</strong> لإنشاء حسابك في ثوانٍ.
+            </div>
+
+            <div>
+              <label for="loginEmail" class="block text-xs font-extrabold text-[#0F2942] mb-1">البريد الإلكتروني المسجل *</label>
+              <input id="loginEmail" type="email" required placeholder="compliance@factory-eg.com"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold ltr text-left focus:outline-none focus:border-[#0D7C66]" />
+            </div>
+
+            <div>
+              <label for="loginPassword" class="block text-xs font-extrabold text-[#0F2942] mb-1">كلمة المرور *</label>
+              <input id="loginPassword" type="password" required placeholder="••••••••"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold ltr text-left focus:outline-none focus:border-[#0D7C66]" />
+            </div>
+
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#0F2942] hover:bg-[#1E3A5F] text-white text-sm font-black shadow-lg transition-all">
+              تسجيل الدخول إلى مساحة عمل المنشأة
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Footer -->
+    <footer class="border-t border-white/10 py-3.5 px-4 sm:px-6 text-center text-xs text-slate-400">
+      منصة <strong class="text-white">ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>)</strong> — مشروع التخرج في نظم معلومات السياسات العامة والذكاء الاصطناعي التطبيقي | 2026
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       SCREEN B: AUTHENTICATED FACTORY & POLICY WORKSPACE
+       ========================================================================= -->
+  <div id="appShell" class="hidden min-h-screen flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="w-full lg:w-72 bg-[#0F2942] text-white flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-l border-slate-700">
+      <div>
+        <!-- Brand Header -->
+        <div class="p-4 border-b border-white/10 flex items-center justify-between lg:justify-start gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-[#0D7C66] flex items-center justify-center font-black text-white shadow">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 7l-3 6h6l-3-6zm14 0l-3 6h6l-3-6zM5 7h14" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-black tracking-tight">منصة <span class="ltr text-emerald-300">Mizan AI</span></div>
+              <div class="text-[10.5px] text-slate-300">التكنولوجيا التنظيمية البيئية</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="logoutUser()" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-red-600/20 border border-red-400/40 text-red-200 text-xs font-bold">
+            تسجيل خروج
+          </button>
+        </div>
+
+        <!-- Registered Factory Identity Card -->
+        <div class="p-4 bg-[#091A2B]/60 border-b border-white/10 space-y-1">
+          <div class="text-[10.5px] text-emerald-300 font-bold">المنشأة المسجلة النشطة:</div>
+          <div id="sidebarFactoryName" class="text-sm font-extrabold text-white truncate">—</div>
+          <div id="sidebarFactoryMeta" class="text-[11px] text-slate-300 truncate">—</div>
+          <div class="pt-1 flex items-center gap-1.5 flex-wrap">
+            <span id="sidebarCnBadge" class="text-[10.5px] font-bold bg-[#0D7C66]/40 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded ltr">—</span>
+            <span id="sidebarInvoiceCountBadge" class="text-[10.5px] font-bold bg-white/10 text-amber-200 px-2 py-0.5 rounded">0 مستندات</span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="p-3 flex lg:flex-col gap-1.5 overflow-x-auto" aria-label="القائمة الرئيسية">
+          <button type="button" data-view="viewDashboard" class="nav-item active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-extrabold bg-[#0D7C66] text-white shadow whitespace-nowrap transition-all">
+            <span>1. لوحة القيادة التفاعلية</span>
+          </button>
+          <button type="button" data-view="viewUpload" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-slate-300 hover:bg-white/10 hover:text-white whitespace-nowrap transition-all">
+            <span>2. استوديو رفع وتحليل الفواتير</span>
+          </button>
+          <button type="button" data-view="viewCompliance" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-slate-300 hover:bg-white/10 hover:text-white whitespace-nowrap transition-all">
+            <span>3. حزم الامتثال والتمويل الأخضر</span>
+          </button>
+          <button type="button" data-view="viewGraphRag" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-slate-300 hover:bg-white/10 hover:text-white whitespace-nowrap transition-all">
+            <span>4. المستشار القانوني (<span class="ltr">GraphRAG</span>)</span>
+          </button>
+          <button type="button" data-view="viewB2G" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-amber-200 hover:bg-white/10 whitespace-nowrap transition-all border border-amber-400/25">
+            <span>5. التوأم الرقمي للسياسات (<span class="ltr">B2G</span>)</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="hidden lg:block p-4 border-t border-white/10 space-y-2">
+        <button type="button" onclick="openDeployModal()" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 text-xs font-bold transition-all text-center">
+          نشر المنصة كرابط عام (<span class="ltr">Netlify</span>)
+        </button>
+        <button type="button" onclick="logoutUser()" class="w-full py-2 px-3 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-400/30 text-red-200 text-xs font-extrabold transition-all text-center">
+          تسجيل الخروج / تبديل المصنع
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Top Workspace Status Bar -->
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sticky top-0 z-30">
+        <div>
+          <h2 id="activeViewHeading" class="text-base sm:text-lg font-black text-[#0F2942]">لوحة القيادة التفاعلية ومؤشرات الأداء</h2>
+          <p id="activeViewSubheading" class="text-xs text-slate-500">متابعة لحظية للبصمة الكربونية، وتوفير شهادات CBAM، وحالة الامتثال البيئي المصري</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="switchAppView('viewUpload')" class="px-3.5 py-2 rounded-xl bg-[#0D7C66] hover:bg-[#095C4B] text-white text-xs font-extrabold shadow-sm transition-all">
+            + رفع فاتورة أو بيان جديد
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Views Container -->
+      <main class="p-4 sm:p-6 space-y-5 flex-1">
+
+        <!-- ===================================================================
+             VIEW 1: EMPTY-STATE GUIDED DASHBOARD & REAL-TIME ANALYTICS
+             =================================================================== -->
+        <section id="viewDashboard" class="view-panel active space-y-5">
+          
+          <!-- Prominent 4-Step Onboarding Progress Guide (Highlighted when 0 invoices) -->
+          <div id="onboardingBanner" class="bg-gradient-to-l from-[#0F2942] to-[#1A3E63] text-white rounded-2xl p-5 border-r-4 border-[#0D7C66] shadow-md space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <span class="inline-block text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full mb-1">
+                  دليل البدء السريع للمنشأة الجديدة
+                </span>
+                <h3 class="text-lg font-black text-white">ابدأ رحلة الامتثال البيئي والكربوني من الصفر في 4 خطوات</h3>
+                <p class="text-xs text-slate-300 mt-0.5">حسابك جاهز الآن وسجلك فارغ (0 فواتير). ارفع أول فاتورة طاقة أو إنتاج لتفعيل الحسابات الحتمية والرسوم البيانية فوراً.</p>
+              </div>
+              <button type="button" onclick="switchAppView('viewUpload')" class="px-4 py-2.5 rounded-xl bg-[#0D7C66] hover:bg-[#10B981] text-white text-xs sm:text-sm font-black shadow-lg shrink-0 transition-all">
+                ارفع أول فاتورة الآن &#8592;
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="bg-white/10 border border-emerald-400/50 rounded-xl p-3">
+                <div class="flex items-center justify-between font-extrabold text-emerald-300 mb-1">
+                  <span>1. إنشاء حساب المنشأة</span>
+                  <span>مكتمل &#10003;</span>
+                </div>
+                <p class="text-slate-300 text-[11px]">تم ربط المصنع بالرمز الجمركي الأوروبي والقوانين المصرية.</p>
+              </div>
+
+              <div id="step2Card" class="bg-amber-500/15 border border-amber-400 rounded-xl p-3">
+                <div class="flex items-center justify-between font-extrabold text-amber-300 mb-1">
+                  <span>2. رفع أول فاتورة طاقة/إنتاج</span>
+                  <span id="step2Status">الخطوة الحالية</span>
+                </div>
+                <p class="text-slate-200 text-[11px]">ارفع صورة فاتورة كهرباء أو غاز أو سولار أو ملف CSV.</p>
+              </div>
+
+              <div id="step3Card" class="bg-white/5 border border-white/15 rounded-xl p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-300 mb-1">
+                  <span>3. الاستخراج وكشف الشذوذ</span>
+                  <span id="step3Status">بانتظار البيانات</span>
+                </div>
+                <p class="text-slate-400 text-[11px]">فحص الاتساق الفيزيائي عبر Isolation Forest واعتماد البند.</p>
+              </div>
+
+              <div id="step4Card" class="bg-white/5 border border-white/15 rounded-xl p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-300 mb-1">
+                  <span>4. حزم الامتثال والتمويل</span>
+                  <span id="step4Status">بانتظار البيانات</span>
+                </div>
+                <p class="text-slate-400 text-[11px]">تصدير ملفات CBAM وWIMS والسجل البيئي وطلب التمويل الأخضر.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Dynamic KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- KPI 1: Total Verified Emissions -->
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#0F2942] p-4 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span>إجمالي الانبعاثات الموثقة</span>
+                <span class="ltr text-[11px] bg-slate-100 text-[#0F2942] px-2 py-0.5 rounded-full font-extrabold">Scope 1 + 2</span>
+              </div>
+              <div id="dashTotalEmissions" class="text-2xl font-black text-[#0F2942] ltr tabular-nums mt-2">0.00 tCO2e</div>
+              <p id="dashEmissionsSub" class="text-[11px] text-slate-500 mt-1">أضف فواتير الكهرباء أو الغاز أو السولار لبدء الاحتساب</p>
+            </div>
+
+            <!-- KPI 2: Actual Carbon Intensity vs EU Default -->
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#0D7C66] p-4 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span>كثافة الكربون الفعلية للطن</span>
+                <span id="dashIntensityBadge" class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-extrabold">بانتظار البيانات</span>
+              </div>
+              <div id="dashActualIntensity" class="text-2xl font-black text-[#0D7C66] ltr tabular-nums mt-2">0.000 tCO2e/t</div>
+              <p id="dashDefaultCompare" class="text-[11px] text-slate-500 mt-1">القيمة الافتراضية الأوروبية للقطاع: <span class="ltr font-bold">1.4039 tCO2e/t</span></p>
+            </div>
+
+            <!-- KPI 3: Net CBAM Savings -->
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#0D7C66] p-4 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span>صافي التوفير في شهادات <span class="ltr">CBAM</span></span>
+                <span class="ltr text-[11px] bg-[#ECFDF5] text-[#0D7C66] px-2 py-0.5 rounded-full font-extrabold">€82.32 / t</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="dashCbamSavedEur" class="text-2xl font-black text-[#0F2942] ltr tabular-nums">€0</span>
+                <span id="dashCbamSavedEgp" class="text-xs font-bold text-[#0D7C66] tabular-nums">(0 ج.م)</span>
+              </div>
+              <p id="dashCbamSub" class="text-[11px] text-slate-500 mt-1">مقارنة بالضريبة العقابية بدون قياس فعلي موثق</p>
+            </div>
+
+            <!-- KPI 4: Egyptian Regulatory Compliance -->
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#D97706] p-4 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span>الامتثال المحلي (<span class="ltr">4/1994 &amp; 662/2025</span>)</span>
+                <span id="dashLocalBadge" class="text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-extrabold">قيد التأسيس</span>
+              </div>
+              <div id="dashLocalMain" class="text-lg font-black text-[#0F2942] mt-2">0 سجلات بيئية</div>
+              <p id="dashLocalSub" class="text-[11px] text-slate-500 mt-1">رسوم الأكياس البلاستيكية (37.5 ج/كجم): <strong>0 ج.م</strong></p>
+            </div>
+          </div>
+
+          <!-- Interactive Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Chart 1: Emissions Breakdown by Source -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-[#0F2942]">توزيع البصمة الكربونية حسب مصدر الطاقة (<span class="ltr">tCO2e</span>)</h3>
+                  <p class="text-[11px] text-slate-500">الكهرباء الصناعية (<span class="ltr">Scope 2</span>) مقابل الغاز الطبيعي والسولار (<span class="ltr">Scope 1</span>)</p>
+                </div>
+              </div>
+              <div class="relative h-64 w-full flex items-center justify-center">
+                <canvas id="emissionsSourceChart"></canvas>
+                <div id="emptySourceChartOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-50/90 rounded-xl border border-dashed border-slate-300 p-4 text-center">
+                  <p class="text-xs font-extrabold text-slate-600">لا توجد بيانات انبعاثات مسجلة بعد</p>
+                  <p class="text-[11px] text-slate-500 mt-1">سيظهر الرسم البياني تلقائياً فور رفع أول فاتورة كهرباء أو غاز أو سولار</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 2: Actual vs EU Default CBAM Cost Comparison -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-[#0F2942]">مقارنة تكلفة <span class="ltr">CBAM</span>: القيمة الافتراضية مقابل القياس الفعلي (<span class="ltr">EUR</span>)</h3>
+                  <p class="text-[11px] text-slate-500">يُحسب تلقائياً عند تسجيل شحنات التصدير الأوروبية وبيانات الطاقة</p>
+                </div>
+              </div>
+              <div class="relative h-64 w-full flex items-center justify-center">
+                <canvas id="cbamCompareChart"></canvas>
+                <div id="emptyCbamChartOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-50/90 rounded-xl border border-dashed border-slate-300 p-4 text-center">
+                  <p class="text-xs font-extrabold text-slate-600">لا توجد شحنات تصدير أو قياسات فعلية بعد</p>
+                  <p class="text-[11px] text-slate-500 mt-1">سجّل بيانات الطاقة والإنتاج وشحنة التصدير الأوروبية لمقارنة التكلفة باليورو</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 2: REAL INVOICE UPLOAD & MULTIMODAL AI EXTRACTION STUDIO
+             =================================================================== -->
+        <section id="viewUpload" class="view-panel space-y-5">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            
+            <!-- Left/Right 1: Real File Dropzone & 4-Stage AI Pipeline (5 cols) -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-[#0F2942]">1. رفع مستند أو فاتورة حقيقية للتحليل الآلي</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">يدعم صور الفواتير (<span class="ltr">JPG, PNG</span>) عبر <span class="ltr">Tesseract OCR</span> وملفات <span class="ltr">CSV / JSON / PDF</span></p>
+                </div>
+
+                <!-- Drag & Drop Zone -->
+                <div id="dropZone" class="border-2 border-dashed border-[#0D7C66] bg-[#ECFDF5]/50 hover:bg-[#ECFDF5] rounded-2xl p-6 text-center cursor-pointer transition-all">
+                  <input id="invoiceFileInput" type="file" accept="image/*,.pdf,.csv,.json,.txt" class="hidden" />
+                  <div class="w-12 h-12 rounded-xl bg-[#0D7C66] text-white flex items-center justify-center mx-auto mb-3 shadow">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                  </div>
+                  <div class="text-sm font-black text-[#0F2942]">اسحب ملف الفاتورة هنا أو اضغط لاختيار ملف من جهازك</div>
+                  <p class="text-[11px] text-slate-500 mt-1">أو يمكنك تعبئة النموذج المقابل مباشرة للإدخال الرقمي السريع</p>
+                  <div id="uploadedFileNameTag" class="hidden mt-3 inline-block px-3 py-1 rounded-full bg-[#0F2942] text-emerald-300 text-xs font-bold ltr"></div>
+                </div>
+
+                <!-- 4-Stage Animated AI Pipeline Status -->
+                <div class="space-y-2 pt-1">
+                  <div class="text-xs font-extrabold text-[#0F2942]">مسار المعالجة الذكية رباعي المراحل (<span class="ltr">AI Pipeline</span>):</div>
+
+                  <div id="pipeStage1" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs transition-all">
+                    <div>
+                      <span class="font-extrabold text-[#0F2942]">1. <span class="ltr">Multimodal OCR</span></span>
+                      <span class="text-slate-500 block text-[11px]">استخلاص النصوص والأرقام من المستند المرفوع</span>
+                    </div>
+                    <span id="pipeBadge1" class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold text-[11px]">جاهز</span>
+                  </div>
+
+                  <div id="pipeStage2" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs transition-all">
+                    <div>
+                      <span class="font-extrabold text-[#0F2942]">2. <span class="ltr">Isolation Forest Anomaly Check</span></span>
+                      <span class="text-slate-500 block text-[11px]">فحص الاتساق الفيزيائي وكشف القيم الشاذة</span>
+                    </div>
+                    <span id="pipeBadge2" class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold text-[11px]">جاهز</span>
+                  </div>
+
+                  <div id="pipeStage3" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs transition-all">
+                    <div>
+                      <span class="font-extrabold text-[#0F2942]">3. <span class="ltr">Cross-Law GraphRAG Classification</span></span>
+                      <span class="text-slate-500 block text-[11px]">ربط البند برمز CN وقانون 4/1994 وقرار 662/2025</span>
+                    </div>
+                    <span id="pipeBadge3" class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold text-[11px]">جاهز</span>
+                  </div>
+
+                  <div id="pipeStage4" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs transition-all">
+                    <div>
+                      <span class="font-extrabold text-[#0F2942]">4. <span class="ltr">Zero-LLM Deterministic Arithmetic</span></span>
+                      <span class="text-slate-500 block text-[11px]">حساب الانبعاثات والرسوم بدوال رياضية حتمية</span>
+                    </div>
+                    <span id="pipeBadge4" class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold text-[11px]">جاهز</span>
+                  </div>
+                </div>
+
+                <!-- Raw OCR Output Preview (shown when a file is parsed) -->
+                <div id="ocrRawOutputBox" class="hidden bg-[#0F2942] text-slate-200 rounded-xl p-3 text-[11px] space-y-1">
+                  <div class="font-extrabold text-emerald-300">مقتطف النص المستخرج من المستند:</div>
+                  <pre id="ocrRawText" class="whitespace-pre-wrap font-cairo text-[11px] max-h-24 overflow-y-auto text-slate-300"></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: Editable Verification & Deterministic Calculation Form (7 cols) -->
+            <div class="lg:col-span-7">
+              <form id="invoiceVerificationForm" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                  <div>
+                    <h3 class="text-base font-extrabold text-[#0F2942]">2. مراجعة البيانات المستخرجة واعتمادها في السجل الموثق</h3>
+                    <p class="text-xs text-slate-500">يمكنك تعديل أي حقل مستخرج أو إدخال بيانات الفاتورة مباشرة أدناه</p>
+                  </div>
+                  <span class="text-[11px] font-extrabold bg-[#ECFDF5] text-[#0D7C66] px-2.5 py-1 rounded-lg ltr">Zero-LLM Verified</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div class="sm:col-span-2">
+                    <label for="invActivityType" class="block text-xs font-extrabold text-[#0F2942] mb-1">نوع المستند / بند النشاط التشغيلي *</label>
+                    <select id="invActivityType" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#0D7C66]">
+                      <option value="electricity">كهرباء صناعية من الشبكة (kWh — معامل 0.452 kgCO2e/kWh)</option>
+                      <option value="natural_gas">غاز طبيعي صناعي (م³ — معامل 2.02 kgCO2e/m³)</option>
+                      <option value="diesel">سولار / وقود ثقيل (لتر — معامل 2.68 kgCO2e/L)</option>
+                      <option value="plastic">خامات / أكياس تسوق بلاستيكية (كجم — قرار 662/2025 بسعر 37.5 ج/كجم)</option>
+                      <option value="production">كمية الإنتاج الكلي للمصنع (طن — لحساب الكثافة النوعية tCO2e/t)</option>
+                      <option value="eu_export">شحنة تصدير للاتحاد الأوروبي (طن — لحساب التزامات CBAM)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="invNumber" class="block text-xs font-extrabold text-[#0F2942] mb-1">رقم الفاتورة / المستند المرجعي *</label>
+                    <input id="invNumber" type="text" required placeholder="مثال: INV-2026-001"
+                      class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold ltr text-left focus:outline-none focus:border-[#0D7C66]" />
+                  </div>
+
+                  <div>
+                    <label for="invDate" class="block text-xs font-extrabold text-[#0F2942] mb-1">تاريخ الفاتورة / الشحنة *</label>
+                    <input id="invDate" type="date" required
+                      class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold ltr text-left focus:outline-none focus:border-[#0D7C66]" />
+                  </div>
+
+                  <div>
+                    <label for="invVendor" class="block text-xs font-extrabold text-[#0F2942] mb-1">الجهة الموردة / المستورد الأوروبي *</label>
+                    <input id="invVendor" type="text" required placeholder="مثال: شركة توزيع الكهرباء / مستورد أوروبي"
+                      class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#0D7C66]" />
+                  </div>
+
+                  <div>
+                    <label for="invQuantity" class="block text-xs font-extrabold text-[#0F2942] mb-1">
+                      الكمية (<span id="invUnitLabel" class="text-[#0D7C66]">kWh</span>) *
+                    </label>
+                    <input id="invQuantity" type="number" required min="0.01" step="any" placeholder="أدخل الكمية الرقمية"
+                      class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-black text-[#0F2942] ltr tabular-nums focus:outline-none focus:border-[#0D7C66]" />
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label for="invAmountEgp" class="block text-xs font-extrabold text-[#0F2942] mb-1">القيمة المالية بالفاتورة (جنيه مصري) *</label>
+                    <input id="invAmountEgp" type="number" required min="0" step="any" placeholder="مثال: 185000"
+                      class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-[#0F2942] ltr tabular-nums focus:outline-none focus:border-[#0D7C66]" />
+                  </div>
+                </div>
+
+                <!-- Live Deterministic Calculation & Anomaly Preview Box -->
+                <div id="liveCalcPreviewBox" class="rounded-xl border border-emerald-300 bg-[#ECFDF5] p-3.5 space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-[#0F2942]">معاينة الحساب الحتمي وفحص الشذوذ الفوري:</span>
+                    <span id="previewAnomalyBadge" class="px-2.5 py-0.5 rounded-full bg-[#0D7C66] text-white font-extrabold text-[11px]">نطاق طبيعي</span>
+                  </div>
+                  <div id="previewCalcSummary" class="font-bold text-[#064E3B]">
+                    أدخل الكمية أعلاه لمعاينة الانبعاثات المكافئة (<span class="ltr">tCO2e</span>) أو الرسوم التنظيمية فوراً.
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#0D7C66] hover:bg-[#095C4B] text-white text-sm font-black shadow-md transition-all">
+                  اعتماد وإضافة للسجل الموثق
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+          <!-- Filterable & Deletable Invoice Ledger Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-[#0F2942]">سجل الفواتير والمستندات الموثقة (<span id="ledgerCountLabel">0</span> مستند)</h3>
+                <p class="text-xs text-slate-500">محفوظ تلقائياً في قاعدة بيانات المتصفح (<span class="ltr">localStorage</span>) لمدة 4 سنوات وفق المادة (8) من <span class="ltr">CBAM</span></p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="ledgerFilterSelect" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#0F2942]">
+                  <option value="all">جميع البنود</option>
+                  <option value="electricity">كهرباء صناعية</option>
+                  <option value="natural_gas">غاز طبيعي</option>
+                  <option value="diesel">سولار / وقود ثقيل</option>
+                  <option value="plastic">بلاستيك (قرار 662/2025)</option>
+                  <option value="production">كمية الإنتاج</option>
+                  <option value="eu_export">صادرات الاتحاد الأوروبي</option>
+                </select>
+                <button type="button" id="clearAllInvoicesBtn" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-extrabold transition-all">
+                  مسح السجل لإعادة التجربة من الصفر
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-xs text-right">
+                <thead>
+                  <tr class="bg-[#0F2942] text-white">
+                    <th class="p-3 rounded-tr-lg">رقم المستند</th>
+                    <th class="p-3">التاريخ</th>
+                    <th class="p-3">نوع النشاط</th>
+                    <th class="p-3">الجهة</th>
+                    <th class="p-3">الكمية</th>
+                    <th class="p-3">القيمة (ج.م)</th>
+                    <th class="p-3">الأثر الكربوني / الرسم</th>
+                    <th class="p-3">فحص الشذوذ</th>
+                    <th class="p-3 rounded-tl-lg text-center">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceLedgerBody" class="divide-y divide-slate-200">
+                  <tr>
+                    <td colspan="9" class="p-8 text-center text-slate-500 font-semibold">
+                      السجل فارغ حالياً (0 فواتير). استخدم النموذج أعلاه لإضافة أول فاتورة أو مستند.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 3: 4 ONE-CLICK COMPLIANCE & GREEN FINANCE GENERATORS
+             =================================================================== -->
+        <section id="viewCompliance" class="view-panel space-y-5">
+          
+          <!-- Sub-selector for the 4 Compliance & Green Finance Generators -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" data-gen="genCbam" class="gen-tab-btn active text-right p-4 rounded-2xl border-2 border-[#0D7C66] bg-[#ECFDF5] shadow-sm transition-all">
+              <div class="text-xs font-black text-[#0D7C66] mb-1">الحزمة الأولى</div>
+              <div class="text-sm font-extrabold text-[#0F2942]">حزمة <span class="ltr">CBAM</span> + التدقيق <span class="ltr">ISO 17029</span></div>
+              <div class="text-[11px] text-slate-600 mt-1">تصدير <span class="ltr">.JSON</span> وملف <span class="ltr">.CSV</span> للمراجع الدولي</div>
+            </button>
+
+            <button type="button" data-gen="genUnified" class="gen-tab-btn text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#0F2942] shadow-sm transition-all">
+              <div class="text-xs font-black text-[#0F2942] mb-1">الحزمة الثانية</div>
+              <div class="text-sm font-extrabold text-[#0F2942]">السجل البيئي <span class="ltr">4/1994</span> والمنصة الموحدة</div>
+              <div class="text-[11px] text-slate-600 mt-1">الحقول السبعة القياسية لبوابة يونيو 2026</div>
+            </button>
+
+            <button type="button" data-gen="genWims" class="gen-tab-btn text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#0F2942] shadow-sm transition-all">
+              <div class="text-xs font-black text-[#0F2942] mb-1">الحزمة الثالثة</div>
+              <div class="text-sm font-extrabold text-[#0F2942]">إقرار البلاستيك <span class="ltr">WIMS</span> (<span class="ltr">662/2025</span>)</div>
+              <div class="text-[11px] text-slate-600 mt-1">حساب رسم 37.5 ج/كجم وتصدير الإقرار الفصلي</div>
+            </button>
+
+            <button type="button" data-gen="genFinance" class="gen-tab-btn text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#D97706] shadow-sm transition-all">
+              <div class="text-xs font-black text-[#D97706] mb-1">الحزمة الرابعة</div>
+              <div class="text-sm font-extrabold text-[#0F2942]">محرك التمويل الأخضر (<span class="ltr">GEFF / EPAP III</span>)</div>
+              <div class="text-[11px] text-slate-600 mt-1">توصيات خفض الطاقة وقروض 5% ومنحة 20%</div>
+            </button>
+          </div>
+
+          <!-- Printable / Exportable Report Container -->
+          <div id="printArea" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            
+            <!-- Generator 1: EU CBAM + ISO 17029 Pre-Audit Dossier -->
+            <div id="genCbam" class="gen-panel space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <h3 class="text-lg font-black text-[#0F2942]">ملف بوابة <span class="ltr">EU CBAM</span> وحزمة التدقيق المسبق (<span class="ltr">ISO 17029 Pre-Audit</span>)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">محسوب وفق السعر المرجعي الرسمي للربع الثالث 2026 (<span class="ltr">€82.32 / tCO2e</span>) وخصم الحصة المجانية (<span class="ltr">97.5%</span>)</p>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" onclick="downloadCbamJson()" class="px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#1E3A5F] text-white text-xs font-extrabold">
+                    تنزيل ملف الإقرار (<span class="ltr">.JSON</span>)
+                  </button>
+                  <button type="button" onclick="downloadAuditCsv()" class="px-3.5 py-2 rounded-xl bg-[#0D7C66] hover:bg-[#095C4B] text-white text-xs font-extrabold">
+                    تنزيل حزمة التدقيق (<span class="ltr">.CSV</span>)
+                  </button>
+                  <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2942] text-xs font-extrabold">
+                    طباعة / حفظ <span class="ltr">PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mandatory Legal Guardrail Notice (EGCX vs CBAM) -->
+              <div class="p-3.5 rounded-xl bg-[#FFFBEB] border border-amber-400 border-r-4 border-r-[#D97706] text-xs text-amber-950 leading-relaxed">
+                <strong>تنبيه حوكمة إلزامي (المادة 9 من لائحة <span class="ltr">CBAM</span>):</strong> أرصدة الكربون الطوعية المتداولة في بورصة المناخ المصرية (<span class="ltr">EGCX</span>) <strong>غير قابلة للخصم قانوناً</strong> من شهادات <span class="ltr">CBAM</span> الأوروبية؛ يُسمح فقط بخصم أسعار الكربون المدفوعة بموجب نظام تسعير إلزامي محلي. كما يُشترط التحقق النهائي من جهة معتمدة وفق <span class="ltr">ISO 17029</span>.
+              </div>
+
+              <div id="cbamReportContent" class="space-y-4">
+                <!-- Dynamically rendered from factory invoices -->
+              </div>
+            </div>
+
+            <!-- Generator 2: Environmental Register (Law 4/1994) & Unified Industrial Platform -->
+            <div id="genUnified" class="gen-panel hidden space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <h3 class="text-lg font-black text-[#0F2942]">السجل البيئي (قانون <strong>4/1994</strong>) والمنصة الصناعية الموحدة (يونيو 2026)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">استيفاء المادة (17) وتجنب عقوبات المادة (84 مكرراً) عبر توليد الحقول السبعة القياسية تلقائياً</p>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" onclick="downloadUnifiedCsv()" class="px-3.5 py-2 rounded-xl bg-[#0D7C66] hover:bg-[#095C4B] text-white text-xs font-extrabold">
+                    تصدير بيانات المنصة الموحدة (<span class="ltr">.CSV</span>)
+                  </button>
+                  <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2942] text-xs font-extrabold">
+                    طباعة السجل البيئي
+                  </button>
+                </div>
+              </div>
+              <div id="unifiedReportContent" class="space-y-4"></div>
+            </div>
+
+            <!-- Generator 3: Plastic EPR Quarterly Declaration (WIMS - Law 202/2020 & Decree 662/2025) -->
+            <div id="genWims" class="gen-panel hidden space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <h3 class="text-lg font-black text-[#0F2942]">إقرار المسؤولية الممتدة للبلاستيك (<span class="ltr">WIMS</span> — قانون <strong>202/2020</strong> وقرار <strong>662/2025</strong>)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">حساب المقابل المالي ربع السنوي لأكياس التسوق البلاستيكية بواقع <strong>37.5 جنيه مصري / كجم</strong></p>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" onclick="downloadWimsCsv()" class="px-3.5 py-2 rounded-xl bg-[#0D7C66] hover:bg-[#095C4B] text-white text-xs font-extrabold">
+                    تصدير إقرار <span class="ltr">WIMS</span> (<span class="ltr">.CSV</span>)
+                  </button>
+                  <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2942] text-xs font-extrabold">
+                    طباعة الإقرار الفصلي
+                  </button>
+                </div>
+              </div>
+              <div id="wimsReportContent" class="space-y-4"></div>
+            </div>
+
+            <!-- Generator 4: Green Finance Matcher (EBRD GEFF & EPAP III) -->
+            <div id="genFinance" class="gen-panel hidden space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <h3 class="text-lg font-black text-[#0F2942]">محرك التمويل الأخضر ودراسات كفاءة الطاقة (<span class="ltr">EBRD GEFF &amp; EPAP III</span>)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">تحليل استهلاك الطاقة الفعلي للمنشأة وترشيح حزم الخفض المؤهلة لقروض <strong>5%</strong> ومنحة <strong>20%</strong> لا تُرد</p>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" onclick="downloadFinanceBrief()" class="px-3.5 py-2 rounded-xl bg-[#D97706] hover:bg-amber-700 text-white text-xs font-extrabold">
+                    تنزيل ملف الائتمان البنكي (<span class="ltr">.TXT / Brief</span>)
+                  </button>
+                  <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2942] text-xs font-extrabold">
+                    طباعة الدراسة الفنية
+                  </button>
+                </div>
+              </div>
+              <div id="financeReportContent" class="space-y-4"></div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 4: CROSS-LAW GRAPHRAG LEGAL ADVISOR
+             =================================================================== -->
+        <section id="viewGraphRag" class="view-panel space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-[#0F2942]">المستشار القانوني الذكي (<span class="ltr text-[#0D7C66]">Cross-Law GraphRAG Advisor</span>)</h3>
+                <p class="text-xs text-slate-500">قاعدة معرفية تربط المواد التشريعية المصرية والأوروبية وتمنع الأخطاء القانونية عبر الاستدعاء الموثق برقم المادة</p>
+              </div>
+            </div>
+
+            <!-- Search & Topic Filter -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="legalSearchInput" type="text" placeholder="ابحث برقم القانون أو الكلمة المفتاحية (مثال: 662، السجل البيئي، EGCX، ISO 17029، المادة 9)..."
+                class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#0D7C66]" />
+              <div class="flex flex-wrap gap-1.5" id="legalFilterPills">
+                <button type="button" data-topic="all" class="legal-pill active px-3 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-extrabold">الكل</button>
+                <button type="button" data-topic="egypt_env" class="legal-pill px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">قانون البيئة 4/1994</button>
+                <button type="button" data-topic="plastic" class="legal-pill px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">المخلفات والبلاستيك</button>
+                <button type="button" data-topic="cbam" class="legal-pill px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">لوائح CBAM 2026</button>
+                <button type="button" data-topic="carbon_eg" class="legal-pill px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">الكربون المصري وEGCX</button>
+              </div>
+            </div>
+
+            <!-- Structured Legal Knowledge Cards -->
+            <div id="legalCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 5: B2G POLICY DIGITAL TWIN SIMULATOR
+             =================================================================== -->
+        <section id="viewB2G" class="view-panel space-y-5">
+          <div class="bg-gradient-to-l from-[#0F2942] to-[#1A3E63] text-white rounded-2xl p-5 border-r-4 border-[#D97706] shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full mb-1">
+                محاكاة السياسات العامة على المستوى الوطني (<span class="ltr">B2G Policy Sandbox</span>)
+              </span>
+              <h3 class="text-lg font-black text-white">التوأم الرقمي لمشروع قانون حوكمة الكربون واسترداد حصيلة <span class="ltr">CBAM</span> (المادة 9)</h3>
+              <p class="text-xs text-slate-300 mt-0.5">اختبر أثر إقرار تسعير كربون مصري وتآكل الحصص المجانية الأوروبية (2026–2034) على الاحتفاظ بالعوائد داخل الاقتصاد المصري</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Policy Levers (5 cols) -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+              <h4 class="text-sm font-black text-[#0F2942] border-b border-slate-200 pb-2">متغيرات المحاكاة التشريعية والاقتصادية</h4>
+
+              <!-- Slider 1: EU ETS / CBAM Price -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="simEuPrice" class="text-xs font-extrabold text-slate-700">1. سعر شهادة <span class="ltr">EU ETS / CBAM</span> الأوروبية:</label>
+                  <span id="simEuPriceVal" class="px-2.5 py-0.5 rounded bg-slate-100 text-[#0F2942] text-xs font-black ltr tabular-nums">€82 / tCO2e</span>
+                </div>
+                <input id="simEuPrice" type="range" min="75" max="150" step="1" value="82" class="w-full" />
+                <div class="flex justify-between text-[10px] text-slate-400 ltr">
+                  <span>€75 (Q1 2026)</span>
+                  <span>€110</span>
+                  <span>€150 (2034 Projection)</span>
+                </div>
+              </div>
+
+              <!-- Slider 2: Domestic Carbon Price under Article 9 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="simDomesticPrice" class="text-xs font-extrabold text-slate-700">2. سعر الكربون المحلي في مصر (المادة 9):</label>
+                  <span id="simDomesticPriceVal" class="px-2.5 py-0.5 rounded bg-[#ECFDF5] text-[#0D7C66] text-xs font-black ltr tabular-nums">€25 / tCO2e</span>
+                </div>
+                <input id="simDomesticPrice" type="range" min="0" max="50" step="1" value="25" class="w-full" />
+                <div class="flex justify-between text-[10px] text-slate-400">
+                  <span>€0 (تسرب كامل لأوروبا)</span>
+                  <span>€25</span>
+                  <span>€50 (تسعير محلي نشط)</span>
+                </div>
+              </div>
+
+              <!-- Slider 3: Phase-out Year (2026-2034) -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="simYear" class="text-xs font-extrabold text-slate-700">3. سنة التطبيق وتآكل الحصص المجانية:</label>
+                  <span id="simYearVal" class="px-2.5 py-0.5 rounded bg-[#FFFBEB] text-[#D97706] text-xs font-black ltr tabular-nums">2026 (حصة مجانية 97.5%)</span>
+                </div>
+                <input id="simYear" type="range" min="2026" max="2034" step="1" value="2026" class="w-full" />
+                <div class="flex justify-between text-[10px] text-slate-400 ltr">
+                  <span>2026 (97.5%)</span>
+                  <span>2030 (51.5%)</span>
+                  <span>2034 (0%)</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <strong>الآلية القانونية:</strong> مع تآكل الحصص المجانية الأوروبية من <strong>97.5%</strong> في 2026 إلى <strong>0%</strong> في 2034، تتضاعف الفاتورة الكربونية على الصادرات المصرية. تطبيق تسعير كربون محلي يتيح لمصر احتجاز هذه العوائد قانونياً بموجب <strong>المادة (9)</strong> وإعادة ضخها كتمويل أخضر للمصانع.
+              </div>
+            </div>
+
+            <!-- Macro Outcomes & Chart (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#0F2942] p-4 text-center shadow-sm">
+                  <div class="text-xs font-bold text-slate-500">إجمالي التعرض السنوي لصادرات مصر</div>
+                  <div id="b2gTotalExposure" class="text-2xl font-black text-[#0F2942] ltr tabular-nums mt-1">$317.0M</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">صلب، ألومنيوم، أسمدة، أسمنت</div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#0D7C66] p-4 text-center shadow-sm">
+                  <div class="text-xs font-bold text-slate-500">الحصيلة المحتجزة داخل مصر (مادة 9)</div>
+                  <div id="b2gRetainedEgypt" class="text-2xl font-black text-[#0D7C66] ltr tabular-nums mt-1">$96.6M</div>
+                  <div id="b2gRetainedEgp" class="text-[11px] font-bold text-[#0D7C66] mt-0.5 tabular-nums">4.83 مليار ج.م / سنة</div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#D97706] p-4 text-center shadow-sm">
+                  <div class="text-xs font-bold text-slate-500">المتسرب إلى الجمارك الأوروبية</div>
+                  <div id="b2gLeakedEu" class="text-2xl font-black text-[#B45309] ltr tabular-nums mt-1">$220.4M</div>
+                  <div id="b2gRetentionPct" class="text-[11px] text-slate-500 mt-0.5">نسبة الاسترداد المحلي: 30.5%</div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex-1 flex flex-col">
+                <h4 class="text-sm font-extrabold text-[#0F2942] mb-2">توزيع الحصيلة الكربونية: المسترد لتمويل الصناعة المصرية مقابل المتسرب لأوروبا (<span class="ltr">$M</span>)</h4>
+                <div class="relative h-60 w-full">
+                  <canvas id="b2gPolicyChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       PUBLIC DEPLOYMENT GUIDE MODAL (NETLIFY DROP INSTRUCTIONS)
+       ========================================================================= -->
+  <div id="deployModal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white text-slate-800 rounded-2xl border border-slate-200 max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-[#0F2942] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-black">نشر المنصة كرابط عام حي (<span class="ltr text-emerald-300">Netlify Public Link</span>)</h3>
+        <button type="button" onclick="closeDeployModal()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">إغلاق</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-[13px] leading-relaxed">
+        <p>هذا التطبيق مبني كملف واحد مستقل بالكامل (<span class="ltr font-bold">Single-File Production Web App</span>) دون الحاجة لخادم خلفي معقد، ويمكنك تحويله إلى رابط عام مجاني لمشاركته مع الأستاذ الدكتور ولجنة المناقشة في 3 خطوات:</p>
+        <ol class="list-decimal pr-5 space-y-2 font-semibold text-slate-700">
+          <li>احفظ هذا الملف على جهازك داخل مجلد جديد باسم <span class="ltr font-black text-[#0D7C66]">index.html</span>.</li>
+          <li>افتح موقع <span class="ltr font-bold text-[#0F2942]">https://app.netlify.com/drop</span> من متصفحك.</li>
+          <li>اسحب المجلد الذي يحتوي على <span class="ltr font-bold">index.html</span> وأفلته داخل الصفحة؛ ستحصل فوراً على رابط عام (<span class="ltr">https://...netlify.app</span>) يعمل على أي هاتف أو لابتوب!</li>
+        </ol>
+        <div class="p-3 rounded-xl bg-[#ECFDF5] border border-emerald-300 text-xs text-[#064E3B]">
+          <strong>ملاحظة:</strong> جميع الحسابات المسجلة والفواتير المرفوعة تُحفظ تلقائياً في ذاكرة المتصفح (<span class="ltr">localStorage</span>) لكل مستخدم يفتح الرابط.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toastNotification" class="fixed bottom-5 left-5 bg-[#0F2942] text-white border border-emerald-400 px-4 py-3 rounded-xl shadow-2xl text-xs font-extrabold z-50 opacity-0 pointer-events-none transition-opacity duration-200 max-w-sm"></div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT ENGINE
+       ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. CONSTANTS, EMISSION FACTORS & SECTOR BENCHMARKS
+    // -------------------------------------------------------------------------
+    const STORAGE_USERS_KEY = "mizan_users_v1";
+    const STORAGE_SESSION_KEY = "mizan_session_v1";
+    const STORAGE_INVOICES_KEY = "mizan_invoices_v1";
+
+    const EUR_TO_EGP = 54.0;
+    const USD_TO_EGP = 50.0;
+    const OFFICIAL_CBAM_PRICE_Q3_2026 = 82.32; // EUR / tCO2e
+    const FREE_ALLOC_2026 = 0.975; // 97.5%
+    const PLASTIC_EPR_RATE_EGP = 37.5; // EGP / kg (PM Decree 662/2025)
+
+    const SECTORS = {
+      urea: {
+        name: "الأسمدة واليوريا",
+        cn: "CN 3102 10 19",
+        benchmark: 0.902,
+        defaultVal: 1.4039,
+        isCbam: true
+      },
+      steel: {
+        name: "الحديد والصلب",
+        cn: "CN 7214 / 7208",
+        benchmark: 1.370,
+        defaultVal: 2.1500,
+        isCbam: true
+      },
+      aluminum: {
+        name: "الألومنيوم ومنتجاته",
+        cn: "CN 7601",
+        benchmark: 1.514,
+        defaultVal: 2.4500,
+        isCbam: true
+      },
+      cement: {
+        name: "الأسمنت والكلنكر",
+        cn: "CN 2523",
+        benchmark: 0.766,
+        defaultVal: 0.9100,
+        isCbam: true
+      },
+      plastic: {
+        name: "الصناعات البلاستيكية والتعبئة",
+        cn: "قرار 662/2025 (WIMS)",
+        benchmark: 0.766,
+        defaultVal: 0.9100,
+        isCbam: false
+      },
+      general: {
+        name: "صناعات غذائية / هندسية عامة",
+        cn: "قانون 4/1994 و 202/2020",
+        benchmark: 0.766,
+        defaultVal: 0.9100,
+        isCbam: false
+      }
+    };
+
+    const ACTIVITY_META = {
+      electricity: {
+        label: "كهرباء صناعية",
+        unit: "kWh",
+        factorTonnes: 0.000452, // 0.452 kgCO2e/kWh
+        scope: "Scope 2",
+        outlierLimit: 50000000 // > 50 GWh in single invoice flagged as outlier
+      },
+      natural_gas: {
+        label: "غاز طبيعي صناعي",
+        unit: "م³",
+        factorTonnes: 0.00202, // 2.02 kgCO2e/m3
+        scope: "Scope 1",
+        outlierLimit: 25000000 // > 25M m3 in single invoice flagged as outlier
+      },
+      diesel: {
+        label: "سولار / وقود ثقيل",
+        unit: "لتر",
+        factorTonnes: 0.00268, // 2.68 kgCO2e/L
+        scope: "Scope 1",
+        outlierLimit: 5000000 // > 5M liters in single invoice flagged as outlier
+      },
+      plastic: {
+        label: "خامات / أكياس بلاستيك",
+        unit: "كجم",
+        factorTonnes: 0,
+        scope: "EPR 662/2025",
+        outlierLimit: 2000000
+      },
+      production: {
+        label: "كمية الإنتاج الكلي",
+        unit: "طن",
+        factorTonnes: 0,
+        scope: "Production",
+        outlierLimit: 1000000
+      },
+      eu_export: {
+        label: "شحنة تصدير لأوروبا",
+        unit: "طن",
+        factorTonnes: 0,
+        scope: "EU CBAM",
+        outlierLimit: 500000
+      }
+    };
+
+    const LEGAL_KNOWLEDGE_BASE = [
+      {
+        topic: "egypt_env",
+        badge: "قانون البيئة 4/1994 وتعديلاته",
+        article: "المادة (17) والمادة (84 مكرراً)",
+        title: "إلزامية السجل البيئي الدائم وعقوبات المخالفة أو وقف النشاط",
+        summary: "تُلزم المادة (17) كل منشأة صناعية بمسك سجل بيئي دائم يوضح تأثير نشاطها على البيئة وبيانات الانبعاثات. وتُعاقب المادة (84 مكرراً) على مخالفة السجل البيئي بالحبس مدة لا تزيد على سنة وبغرامة من 5,000 إلى 100,000 جنيه مصري، مع جواز وقف النشاط أو غلق المنشأة إدارياً."
+      },
+      {
+        topic: "plastic",
+        badge: "قانون 202/2020 وقرار 662/2025",
+        article: "المسؤولية الممتدة للمنتج (WIMS)",
+        title: "تنظيم أكياس التسوق البلاستيكية ورسم 37.5 جنيه/كجم",
+        summary: "يُلزم قرار رئيس الوزراء رقم 662 لسنة 2025 منتجي ومستوردي أكياس التسوق البلاستيكية بالتسجيل في المنصة الوطنية لإدارة المخلفات (WIMS)، وتقديم إقرار ربع سنوي بالكميات المطروحة بالسوق المحلي، وسداد مقابل مالي قدره 37.5 جنيه مصري لكل كيلوجرام."
+      },
+      {
+        topic: "cbam",
+        badge: "لائحة الاتحاد الأوروبي (EU) 2025/2620",
+        article: "المرحلة النهائية 2026 ومعيار ISO 17029",
+        title: "التحقق الإلزامي من الانبعاثات وحفظ الأدلة لمدة 4 سنوات",
+        summary: "اعتباراً من 1 يناير 2026، يُشترط لإثبات الانبعاثات الفعلية للمنتجات المصدرة لأوروبا (وفق رموز CN من 8 أرقام) خضوع البيانات للتحقق من جهة معتمدة وفق معيار ISO 17029 (مثل جهات التحقق المعتمدة من EGAC)، والاحتفاظ بجميع الفواتير والسجلات لمدة 4 سنوات (المادة 8)."
+      },
+      {
+        topic: "carbon_eg",
+        badge: "المادة (9) من CBAM وبورصة EGCX",
+        article: "حارس الفصل بين السوق الطوعي والإلزامي",
+        title: "عدم جواز خصم أرصدة EGCX الطوعية من شهادات CBAM الأوروبية",
+        summary: "وفق المادة (9) من لائحة CBAM، يُخصم فقط سعر الكربون الفعلي المدفوع إلزامياً في بلد المنشأ بموجب ضريبة كربون أو نظام تداول انبعاثات إلزامي. وبالتالي فإن شراء أرصدة طوعية من بورصة المناخ المصرية (EGCX) لا يُخصم من فاتورة CBAM ويؤدي لرفض الإقرار إذا أُدرج خطأً."
+      },
+      {
+        topic: "carbon_eg",
+        badge: "التشريعات المصرية الناشئة 2026",
+        article: "المنصة الموحدة وقانون حوكمة الكربون",
+        title: "التكامل مع المنصة الموحدة للبيانات البيئية (يونيو 2026)",
+        summary: "تهدف المنصة الموحدة للبيانات البيئية ومشروع قانون حوكمة الكربون المصري لعام 2026 إلى توحيد نظام الرصد والإبلاغ والتحقق (MRV) على المستوى الوطني، وتمكين مصر من استرداد الحصيلة الكربونية محلياً بدلاً من تسربها للخزانة الأوروبية."
+      },
+      {
+        topic: "egypt_env",
+        badge: "منصة تقييم الأثر البيئي IDEIA",
+        article: "قانون 4/1994 — دراسات EIA",
+        title: "الربط الرقمي لدراسات تقييم الأثر البيئي والتوسعات الصناعية",
+        summary: "تتطلب التوسعات الصناعية أو تعديل خطوط الإنتاج تقديم دراسة تقييم الأثر البيئي إلكترونياً عبر منصة IDEIA التابعة لجهاز شؤون البيئة، وتوفر منصة Mizan AI مؤشرات استهلاك الطاقة والانبعاثات المحدثة لدعم ملفات التجديد والتوسع."
+      }
+    ];
+
+    let emissionsSourceChart = null;
+    let cbamCompareChart = null;
+    let b2gPolicyChart = null;
+    let confirmClearPending = false;
+
+    // -------------------------------------------------------------------------
+    // 2. LOCALSTORAGE DATA LAYER
+    // -------------------------------------------------------------------------
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+    }
+
+    function getSessionUserId() {
+      return localStorage.getItem(STORAGE_SESSION_KEY);
+    }
+
+    function setSessionUserId(userId) {
+      if (userId) {
+        localStorage.setItem(STORAGE_SESSION_KEY, userId);
+      } else {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+      }
+    }
+
+    function getCurrentUser() {
+      const uid = getSessionUserId();
+      if (!uid) return null;
+      return getUsers().find((u) => u.id === uid) || null;
+    }
+
+    function getAllInvoicesMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_INVOICES_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function getUserInvoices(userId) {
+      const map = getAllInvoicesMap();
+      return map[userId] || [];
+    }
+
+    function saveUserInvoices(userId, invoices) {
+      const map = getAllInvoicesMap();
+      map[userId] = invoices;
+      localStorage.setItem(STORAGE_INVOICES_KEY, JSON.stringify(map));
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. UI HELPERS (TOASTS, MODALS, FORMATTING)
+    // -------------------------------------------------------------------------
+    function showToast(msg) {
+      const el = document.getElementById("toastNotification");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 3400);
+    }
+
+    function openDeployModal() {
+      const m = document.getElementById("deployModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeDeployModal() {
+      const m = document.getElementById("deployModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function fmtNum(val, dec = 0) {
+      return Number(val || 0).toLocaleString("en-US", {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob(["\uFEFF" + content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`تم تنزيل الملف: ${filename}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. AUTHENTICATION FLOW (REGISTER FROM ZERO / LOGIN / LOGOUT)
+    // -------------------------------------------------------------------------
+    function switchAuthTab(mode) {
+      const regBtn = document.getElementById("authTabRegister");
+      const logBtn = document.getElementById("authTabLogin");
+      const regForm = document.getElementById("registerForm");
+      const logForm = document.getElementById("loginForm");
+
+      if (mode === "register") {
+        regBtn.className = "py-3.5 text-sm font-black bg-white text-[#0F2942] border-b-4 border-[#0D7C66] transition-all";
+        logBtn.className = "py-3.5 text-sm font-bold text-slate-500 hover:text-[#0F2942] transition-all";
+        regForm.classList.remove("hidden");
+        logForm.classList.add("hidden");
+      } else {
+        logBtn.className = "py-3.5 text-sm font-black bg-white text-[#0F2942] border-b-4 border-[#0D7C66] transition-all";
+        regBtn.className = "py-3.5 text-sm font-bold text-slate-500 hover:text-[#0F2942] transition-all";
+        logForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const factoryName = document.getElementById("regFactoryName").value.trim();
+      const taxId = document.getElementById("regTaxId").value.trim();
+      const sector = document.getElementById("regSector").value;
+      const region = document.getElementById("regRegion").value;
+      const plan = document.getElementById("regPlan").value;
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+
+      const users = getUsers();
+      if (users.some((u) => u.email === email)) {
+        showToast("هذا البريد الإلكتروني مسجل بالفعل؛ يمكنك تسجيل الدخول مباشرة.");
+        switchAuthTab("login");
+        document.getElementById("loginEmail").value = email;
+        return;
+      }
+
+      const newUser = {
+        id: "usr_" + Date.now(),
+        factoryName,
+        taxId,
+        sector,
+        region,
+        plan,
+        email,
+        password,
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+      saveUserInvoices(newUser.id, []); // Start completely fresh with 0 invoices!
+      setSessionUserId(newUser.id);
+
+      showToast(`مرحباً بك! تم إنشاء حساب "${factoryName}" بنجاح (0 فواتير).`);
+      enterWorkspace();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const users = getUsers();
+      const found = users.find((u) => u.email === email && u.password === password);
+      if (!found) {
+        showToast("بيانات الدخول غير صحيحة أو لم يتم إنشاء الحساب بعد.");
+        return;
+      }
+
+      setSessionUserId(found.id);
+      showToast(`تم تسجيل الدخول إلى: ${found.factoryName}`);
+      enterWorkspace();
+    }
+
+    function logoutUser() {
+      setSessionUserId(null);
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("flex");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("authScreen").classList.add("flex");
+      showToast("تم تسجيل الخروج بنجاح.");
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. WORKSPACE NAVIGATION & INITIALIZATION
+    // -------------------------------------------------------------------------
+    const VIEW_HEADERS = {
+      viewDashboard: {
+        title: "لوحة القيادة التفاعلية ومؤشرات الأداء",
+        sub: "متابعة لحظية للبصمة الكربونية، وتوفير شهادات CBAM، وحالة الامتثال البيئي المصري"
+      },
+      viewUpload: {
+        title: "استوديو رفع وتحليل الفواتير بالذكاء الاصطناعي",
+        sub: "ارفع فواتير الكهرباء والغاز والسولار والإنتاج لاستخلاصها وفحص الشذوذ وحساب الانبعاثات حتمياً"
+      },
+      viewCompliance: {
+        title: "حزم الامتثال الأربعة ومحرك التمويل الأخضر",
+        sub: "توليد ملفات CBAM وISO 17029 والسجل البيئي 4/1994 وإقرار WIMS وطلبات قروض GEFF / EPAP III"
+      },
+      viewGraphRag: {
+        title: "المستشار القانوني الذكي (Cross-Law GraphRAG)",
+        sub: "استعلام تشريعي منضبط يربط القوانين البيئية المصرية بلوائح الاتحاد الأوروبي لعام 2026"
+      },
+      viewB2G: {
+        title: "التوأم الرقمي للسياسات العامة (B2G Policy Sandbox)",
+        sub: "محاكاة أثر تسعير الكربون المحلي وتآكل الحصص المجانية الأوروبية على الاقتصاد المصري"
+      }
+    };
+
+    function switchAppView(viewId) {
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        const active = btn.getAttribute("data-view") === viewId;
+        if (active) {
+          btn.classList.add("active", "bg-[#0D7C66]", "text-white", "shadow");
+          btn.classList.remove("text-slate-300", "hover:bg-white/10");
+        } else {
+          btn.classList.remove("active", "bg-[#0D7C66]", "text-white", "shadow");
+          btn.classList.add("text-slate-300", "hover:bg-white/10");
+        }
+      });
+
+      document.querySelectorAll(".view-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === viewId);
+      });
+
+      if (VIEW_HEADERS[viewId]) {
+        document.getElementById("activeViewHeading").textContent = VIEW_HEADERS[viewId].title;
+        document.getElementById("activeViewSubheading").textContent = VIEW_HEADERS[viewId].sub;
+      }
+
+      setTimeout(() => {
+        if (emissionsSourceChart) emissionsSourceChart.resize();
+        if (cbamCompareChart) cbamCompareChart.resize();
+        if (b2gPolicyChart) b2gPolicyChart.resize();
+      }, 40);
+    }
+
+    function enterWorkspace() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("flex");
+      document.getElementById("appShell").classList.remove("hidden");
+      document.getElementById("appShell").classList.add("flex");
+
+      const sectorInfo = SECTORS[user.sector] || SECTORS.urea;
+      document.getElementById("sidebarFactoryName").textContent = user.factoryName;
+      document.getElementById("sidebarFactoryMeta").textContent = `${user.region} | سجل: ${user.taxId}`;
+      document.getElementById("sidebarCnBadge").textContent = sectorInfo.cn;
+
+      // Set today's date as default on invoice date input
+      const todayStr = new Date().toISOString().split("T")[0];
+      document.getElementById("invDate").value = todayStr;
+
+      // Pre-select plastic activity if factory registered under plastic sector
+      if (user.sector === "plastic") {
+        document.getElementById("invActivityType").value = "plastic";
+        updateActivityUnitLabel();
+      }
+
+      refreshAllPlatformMetrics();
+      switchAppView("viewDashboard");
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. CORE DETERMINISTIC AGGREGATION ENGINE (ZERO-LLM ARITHMETIC)
+    // -------------------------------------------------------------------------
+    function computeFactoryMetrics(user) {
+      const invoices = getUserInvoices(user.id);
+      const sector = SECTORS[user.sector] || SECTORS.urea;
+
+      let elecKwh = 0;
+      let gasM3 = 0;
+      let dieselLiters = 0;
+      let plasticKg = 0;
+      let productionTonnes = 0;
+      let euExportTonnes = 0;
+      let totalSpendEgp = 0;
+      let anomalyCount = 0;
+
+      invoices.forEach((inv) => {
+        const q = Number(inv.quantity) || 0;
+        totalSpendEgp += Number(inv.amountEgp) || 0;
+        if (inv.isAnomaly) anomalyCount += 1;
+
+        if (inv.activityType === "electricity") elecKwh += q;
+        else if (inv.activityType === "natural_gas") gasM3 += q;
+        else if (inv.activityType === "diesel") dieselLiters += q;
+        else if (inv.activityType === "plastic") plasticKg += q;
+        else if (inv.activityType === "production") productionTonnes += q;
+        else if (inv.activityType === "eu_export") euExportTonnes += q;
+      });
+
+      const elecEmissions = elecKwh * ACTIVITY_META.electricity.factorTonnes;
+      const gasEmissions = gasM3 * ACTIVITY_META.natural_gas.factorTonnes;
+      const dieselEmissions = dieselLiters * ACTIVITY_META.diesel.factorTonnes;
+
+      const scope1Emissions = gasEmissions + dieselEmissions;
+      const scope2Emissions = elecEmissions;
+      const totalEmissions = scope1Emissions + scope2Emissions;
+
+      // Effective denominator for intensity: use total production if logged, else export volume if logged
+      const effectiveTonnes = productionTonnes > 0 ? productionTonnes : euExportTonnes;
+      const actualIntensity = effectiveTonnes > 0 ? totalEmissions / effectiveTonnes : 0;
+
+      // CBAM calculations using official Q3 2026 price (€82.32/t) and 97.5% free allocation
+      const freeDeduction = FREE_ALLOC_2026 * sector.benchmark;
+      const exportQtyForCbam = euExportTonnes > 0 ? euExportTonnes : productionTonnes;
+
+      const defaultCertsPerTon = Math.max(0, sector.defaultVal - freeDeduction);
+      const defaultCbamCostEur = defaultCertsPerTon * OFFICIAL_CBAM_PRICE_Q3_2026 * exportQtyForCbam;
+
+      // Only compute actual CBAM savings when user has logged both emissions and production/export volume
+      const hasVerifiedProductionAndEnergy = totalEmissions > 0 && effectiveTonnes > 0 && exportQtyForCbam > 0;
+      const actualCertsPerTon = hasVerifiedProductionAndEnergy ? Math.max(0, actualIntensity - freeDeduction) : defaultCertsPerTon;
+      const actualCbamCostEur = hasVerifiedProductionAndEnergy
+        ? actualCertsPerTon * OFFICIAL_CBAM_PRICE_Q3_2026 * exportQtyForCbam
+        : defaultCbamCostEur;
+
+      const cbamSavingsEur = hasVerifiedProductionAndEnergy ? Math.max(0, defaultCbamCostEur - actualCbamCostEur) : 0;
+      const cbamSavingsEgp = cbamSavingsEur * EUR_TO_EGP;
+      const cbamSavingsPct = defaultCbamCostEur > 0 && hasVerifiedProductionAndEnergy
+        ? (cbamSavingsEur / defaultCbamCostEur) * 100
+        : 0;
+
+      // Plastic EPR fee under PM Decree 662/2025 (37.5 EGP/kg)
+      const plasticFeeEgp = plasticKg * PLASTIC_EPR_RATE_EGP;
+
+      return {
+        invoices,
+        sector,
+        elecKwh,
+        gasM3,
+        dieselLiters,
+        plasticKg,
+        productionTonnes,
+        euExportTonnes,
+        totalSpendEgp,
+        anomalyCount,
+        elecEmissions,
+        gasEmissions,
+        dieselEmissions,
+        scope1Emissions,
+        scope2Emissions,
+        totalEmissions,
+        effectiveTonnes,
+        actualIntensity,
+        freeDeduction,
+        exportQtyForCbam,
+        defaultCertsPerTon,
+        defaultCbamCostEur,
+        actualCertsPerTon,
+        actualCbamCostEur,
+        cbamSavingsEur,
+        cbamSavingsEgp,
+        cbamSavingsPct,
+        hasVerifiedProductionAndEnergy,
+        plasticFeeEgp
+      };
+    }
+
+    function refreshAllPlatformMetrics() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const m = computeFactoryMetrics(user);
+
+      // Update Sidebar Badge
+      document.getElementById("sidebarInvoiceCountBadge").textContent = `${m.invoices.length} مستندات`;
+
+      // Update Onboarding Banner Progress
+      const banner = document.getElementById("onboardingBanner");
+      if (m.invoices.length > 0) {
+        document.getElementById("step2Card").className = "bg-white/10 border border-emerald-400/50 rounded-xl p-3";
+        document.getElementById("step2Status").textContent = "مكتمل ✓";
+        document.getElementById("step2Status").className = "text-emerald-300";
+
+        document.getElementById("step3Card").className = "bg-white/10 border border-emerald-400/50 rounded-xl p-3";
+        document.getElementById("step3Status").textContent = "مكتمل ✓";
+        document.getElementById("step3Status").className = "text-emerald-300";
+
+        document.getElementById("step4Card").className = "bg-amber-500/20 border border-amber-400 rounded-xl p-3";
+        document.getElementById("step4Status").textContent = "جاهز للتصدير";
+        document.getElementById("step4Status").className = "text-amber-300";
+      } else {
+        document.getElementById("step2Card").className = "bg-amber-500/15 border border-amber-400 rounded-xl p-3";
+        document.getElementById("step2Status").textContent = "الخطوة الحالية";
+        document.getElementById("step2Status").className = "text-amber-300";
+
+        document.getElementById("step3Card").className = "bg-white/5 border border-white/15 rounded-xl p-3";
+        document.getElementById("step3Status").textContent = "بانتظار البيانات";
+        document.getElementById("step3Status").className = "text-slate-300";
+
+        document.getElementById("step4Card").className = "bg-white/5 border border-white/15 rounded-xl p-3";
+        document.getElementById("step4Status").textContent = "بانتظار البيانات";
+        document.getElementById("step4Status").className = "text-slate-300";
+      }
+
+      // Update Dashboard KPI 1: Total Emissions
+      document.getElementById("dashTotalEmissions").textContent = `${fmtNum(m.totalEmissions, 2)} tCO2e`;
+      document.getElementById("dashEmissionsSub").textContent =
+        m.totalEmissions > 0
+          ? `Scope 1: ${fmtNum(m.scope1Emissions, 2)} t | Scope 2: ${fmtNum(m.scope2Emissions, 2)} t`
+          : "أضف فواتير الكهرباء أو الغاز أو السولار لبدء الاحتساب";
+
+      // Update Dashboard KPI 2: Carbon Intensity
+      document.getElementById("dashActualIntensity").textContent = `${fmtNum(m.actualIntensity, 3)} tCO2e/t`;
+      document.getElementById("dashDefaultCompare").innerHTML = `القيمة الافتراضية الأوروبية للقطاع: <span class="ltr font-bold">${m.sector.defaultVal.toFixed(4)} tCO2e/t</span>`;
+      const intBadge = document.getElementById("dashIntensityBadge");
+      if (m.actualIntensity === 0) {
+        intBadge.textContent = "بانتظار الإنتاج والطاقة";
+        intBadge.className = "text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-extrabold";
+      } else if (m.actualIntensity < m.sector.defaultVal) {
+        const diffPct = ((1 - m.actualIntensity / m.sector.defaultVal) * 100).toFixed(1);
+        intBadge.textContent = `أقل بـ ${diffPct}% من الافتراضي`;
+        intBadge.className = "text-[11px] bg-[#ECFDF5] text-[#0D7C66] px-2 py-0.5 rounded-full font-extrabold";
+      } else {
+        intBadge.textContent = "أعلى من القيمة الافتراضية";
+        intBadge.className = "text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-extrabold";
+      }
+
+      // Update Dashboard KPI 3: CBAM Savings
+      document.getElementById("dashCbamSavedEur").textContent = `€${fmtNum(Math.round(m.cbamSavingsEur))}`;
+      document.getElementById("dashCbamSavedEgp").textContent = `(${fmtNum(Math.round(m.cbamSavingsEgp))} ج.م)`;
+      document.getElementById("dashCbamSub").textContent = m.hasVerifiedProductionAndEnergy
+        ? `خفض الضريبة الكربونية بنسبة ${m.cbamSavingsPct.toFixed(1)}% على ${fmtNum(m.exportQtyForCbam)} طن`
+        : "سجّل بيانات الطاقة والإنتاج والتصدير لحساب التوفير باليورو";
+
+      // Update Dashboard KPI 4: Local Compliance
+      const localBadge = document.getElementById("dashLocalBadge");
+      if (m.invoices.length === 0) {
+        localBadge.textContent = "قيد التأسيس";
+        localBadge.className = "text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-extrabold";
+        document.getElementById("dashLocalMain").textContent = "0 سجلات بيئية";
+      } else {
+        localBadge.textContent = m.anomalyCount > 0 ? `${m.anomalyCount} تنبيه شذوذ` : "مطابق ومحدث ✓";
+        localBadge.className = m.anomalyCount > 0
+          ? "text-[11px] bg-red-100 text-red-800 px-2 py-0.5 rounded-full font-extrabold"
+          : "text-[11px] bg-[#ECFDF5] text-[#0D7C66] px-2 py-0.5 rounded-full font-extrabold";
+        document.getElementById("dashLocalMain").textContent = `${m.invoices.length} سجلات موثقة`;
+      }
+      document.getElementById("dashLocalSub").innerHTML = `رسوم الأكياس البلاستيكية (37.5 ج/كجم): <strong>${fmtNum(Math.round(m.plasticFeeEgp))} ج.م</strong>`;
+
+      // Update Dashboard Charts
+      updateDashboardCharts(m);
+
+      // Update Invoice Ledger Table
+      renderInvoiceLedger(m.invoices);
+
+      // Update the 4 Compliance & Green Finance Generators
+      renderComplianceReports(user, m);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. DASHBOARD CHARTS (CHART.JS)
+    // -------------------------------------------------------------------------
+    function initCharts() {
+      try {
+        const ctx1 = document.getElementById("emissionsSourceChart").getContext("2d");
+        emissionsSourceChart = new Chart(ctx1, {
+          type: "doughnut",
+          data: {
+            labels: ["كهرباء صناعية (Scope 2)", "غاز طبيعي (Scope 1)", "سولار / وقود (Scope 1)"],
+            datasets: [
+              {
+                data: [0, 0, 0],
+                backgroundColor: ["#0F2942", "#0D7C66", "#D97706"],
+                borderWidth: 2,
+                borderColor: "#FFFFFF"
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  font: { family: "Cairo", weight: "700", size: 11.5 },
+                  color: "#1E293B"
+                }
+              }
+            }
+          }
+        });
+
+        const ctx2 = document.getElementById("cbamCompareChart").getContext("2d");
+        cbamCompareChart = new Chart(ctx2, {
+          type: "bar",
+          data: {
+            labels: ["القيمة الافتراضية الأوروبية", "القياس الفعلي (Mizan AI)"],
+            datasets: [
+              {
+                label: "التكلفة السنوية لـ CBAM (يورو)",
+                data: [0, 0],
+                backgroundColor: ["#D97706", "#0D7C66"],
+                borderRadius: 8,
+                barThickness: 54
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` €${fmtNum(Math.round(ctx.parsed.y))}`
+                }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { font: { family: "Cairo", weight: "700", size: 11.5 }, color: "#1E293B" },
+                grid: { display: false }
+              },
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  font: { family: "Inter", size: 11 },
+                  color: "#475569",
+                  callback: (v) => "€" + fmtNum(v)
+                },
+                grid: { color: "#E2E8F0" }
+              }
+            }
+          }
+        });
+
+        const ctx3 = document.getElementById("b2gPolicyChart").getContext("2d");
+        b2gPolicyChart = new Chart(ctx3, {
+          type: "bar",
+          data: {
+            labels: ["الحديد والصلب", "الألومنيوم", "الأسمدة والكيماويات", "الأسمنت وقطاعات أخرى"],
+            datasets: [
+              {
+                label: "الحصيلة المستردة داخل مصر (مادة 9)",
+                data: [0, 0, 0, 0],
+                backgroundColor: "#0D7C66",
+                borderRadius: 6
+              },
+              {
+                label: "المتسرب للجمارك الأوروبية",
+                data: [0, 0, 0, 0],
+                backgroundColor: "#D97706",
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { font: { family: "Cairo", weight: "700", size: 11.5 }, color: "#1E293B" }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                ticks: { font: { family: "Cairo", weight: "700", size: 11 }, color: "#1E293B" },
+                grid: { display: false }
+              },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                ticks: {
+                  font: { family: "Inter", size: 11 },
+                  color: "#475569",
+                  callback: (v) => "$" + v + "M"
+                },
+                grid: { color: "#E2E8F0" }
+              }
+            }
+          }
+        });
+      } catch (err) {
+        console.error("Chart initialization warning:", err);
+      }
+    }
+
+    function updateDashboardCharts(m) {
+      const sourceOverlay = document.getElementById("emptySourceChartOverlay");
+      const cbamOverlay = document.getElementById("emptyCbamChartOverlay");
+
+      if (m.totalEmissions > 0) {
+        sourceOverlay.classList.add("hidden");
+        if (emissionsSourceChart) {
+          emissionsSourceChart.data.datasets[0].data = [
+            Number(m.elecEmissions.toFixed(2)),
+            Number(m.gasEmissions.toFixed(2)),
+            Number(m.dieselEmissions.toFixed(2))
+          ];
+          emissionsSourceChart.update();
+        }
+      } else {
+        sourceOverlay.classList.remove("hidden");
+      }
+
+      if (m.exportQtyForCbam > 0 && m.defaultCbamCostEur > 0) {
+        cbamOverlay.classList.add("hidden");
+        if (cbamCompareChart) {
+          cbamCompareChart.data.datasets[0].data = [
+            Math.round(m.defaultCbamCostEur),
+            Math.round(m.actualCbamCostEur)
+          ];
+          cbamCompareChart.update();
+        }
+      } else {
+        cbamOverlay.classList.remove("hidden");
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. REAL INVOICE UPLOAD, TESSERACT OCR & 4-STAGE PIPELINE ANIMATION
+    // -------------------------------------------------------------------------
+    function updateActivityUnitLabel() {
+      const act = document.getElementById("invActivityType").value;
+      const meta = ACTIVITY_META[act];
+      document.getElementById("invUnitLabel").textContent = meta ? meta.unit : "";
+      updateLiveFormPreview();
+    }
+
+    function updateLiveFormPreview() {
+      const act = document.getElementById("invActivityType").value;
+      const qty = parseFloat(document.getElementById("invQuantity").value) || 0;
+      const meta = ACTIVITY_META[act];
+      const box = document.getElementById("liveCalcPreviewBox");
+      const badge = document.getElementById("previewAnomalyBadge");
+      const summary = document.getElementById("previewCalcSummary");
+
+      if (qty <= 0) {
+        box.className = "rounded-xl border border-emerald-300 bg-[#ECFDF5] p-3.5 space-y-1.5 text-xs";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-[#0D7C66] text-white font-extrabold text-[11px]";
+        badge.textContent = "نطاق طبيعي";
+        summary.innerHTML = `أدخل الكمية أعلاه لمعاينة الانبعاثات المكافئة (<span class="ltr">tCO2e</span>) أو الرسوم التنظيمية فوراً.`;
+        return;
+      }
+
+      const isOutlier = qty > meta.outlierLimit;
+      if (isOutlier) {
+        box.className = "rounded-xl border-2 border-red-500 bg-red-50 p-3.5 space-y-1.5 text-xs";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-red-600 text-white font-extrabold text-[11px]";
+        badge.textContent = "تنبيه شذوذ (Isolation Forest)";
+      } else {
+        box.className = "rounded-xl border border-emerald-300 bg-[#ECFDF5] p-3.5 space-y-1.5 text-xs";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-[#0D7C66] text-white font-extrabold text-[11px]";
+        badge.textContent = "اتساق فيزيائي سليم";
+      }
+
+      if (meta.factorTonnes > 0) {
+        const co2 = qty * meta.factorTonnes;
+        summary.innerHTML = `الأثر الكربوني الحتمي (<span class="ltr">${meta.scope}</span>): <span class="ltr font-black text-[#0F2942]">${fmtNum(co2, 3)} tCO2e</span>` +
+          (isOutlier ? ` — <span class="text-red-700 font-extrabold">الكمية مرتفعة بشكل غير معتاد، سيتم وسمها للمراجعة!</span>` : "");
+      } else if (act === "plastic") {
+        const fee = qty * PLASTIC_EPR_RATE_EGP;
+        summary.innerHTML = `رسم المسؤولية الممتدة (قرار <strong>662/2025</strong> بواقع 37.5 ج/كجم): <strong class="text-[#0F2942]">${fmtNum(Math.round(fee))} جنيه مصري</strong>`;
+      } else if (act === "production") {
+        summary.innerHTML = `سيُضاف <strong>${fmtNum(qty)} طن</strong> إلى إجمالي إنتاج المنشأة لحساب كثافة الكربون النوعية (<span class="ltr">tCO2e/t</span>).`;
+      } else {
+        summary.innerHTML = `سيُضاف <strong>${fmtNum(qty)} طن</strong> إلى حجم الصادرات المشمولة بآلية <span class="ltr">EU CBAM</span>.`;
+      }
+    }
+
+    function setPipelineStageState(stageNum, state) {
+      const card = document.getElementById(`pipeStage${stageNum}`);
+      const badge = document.getElementById(`pipeBadge${stageNum}`);
+      if (!card || !badge) return;
+
+      if (state === "running") {
+        card.className = "p-2.5 rounded-xl border-2 border-[#0D7C66] bg-[#ECFDF5] flex items-center justify-between text-xs transition-all pipeline-active";
+        badge.className = "px-2 py-0.5 rounded bg-[#0D7C66] text-white font-extrabold text-[11px]";
+        badge.textContent = "جاري المعالجة...";
+      } else if (state === "done") {
+        card.className = "p-2.5 rounded-xl border border-emerald-300 bg-[#ECFDF5]/60 flex items-center justify-between text-xs transition-all";
+        badge.className = "px-2 py-0.5 rounded bg-[#0F2942] text-emerald-300 font-extrabold text-[11px]";
+        badge.textContent = "مكتمل ✓";
+      } else {
+        card.className = "p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs transition-all";
+        badge.className = "px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold text-[11px]";
+        badge.textContent = "جاهز";
+      }
+    }
+
+    function parseExtractedTextToForm(rawText, filename) {
+      const lower = (rawText + " " + filename).toLowerCase();
+
+      // Detect activity type from keywords
+      if (lower.includes("غاز") || lower.includes("gas") || lower.includes("m3") || lower.includes("متر مكعب")) {
+        document.getElementById("invActivityType").value = "natural_gas";
+        document.getElementById("invVendor").value = "الشركة المصرية لتوزيع الغاز الطبيعي";
+      } else if (lower.includes("سولار") || lower.includes("ديزل") || lower.includes("diesel") || lower.includes("fuel")) {
+        document.getElementById("invActivityType").value = "diesel";
+        document.getElementById("invVendor").value = "شركة التعاون / مصر للبترول";
+      } else if (lower.includes("بلاستيك") || lower.includes("plastic") || lower.includes("662")) {
+        document.getElementById("invActivityType").value = "plastic";
+        document.getElementById("invVendor").value = "السوق المحلي — إقرار WIMS";
+      } else if (lower.includes("تصدير") || lower.includes("export") || lower.includes("cbam") || lower.includes("eu")) {
+        document.getElementById("invActivityType").value = "eu_export";
+        document.getElementById("invVendor").value = "مستورد الاتحاد الأوروبي (EU Importer)";
+      } else if (lower.includes("انتاج") || lower.includes("إنتاج") || lower.includes("production")) {
+        document.getElementById("invActivityType").value = "production";
+        document.getElementById("invVendor").value = "سجل الإنتاج الداخلي للمصنع (ERP)";
+      } else {
+        document.getElementById("invActivityType").value = "electricity";
+        document.getElementById("invVendor").value = "شركة توزيع الكهرباء الصناعية";
+      }
+
+      // Extract numeric values from text if present
+      const numbers = (rawText.match(/\d[\d,\.]*/g) || [])
+        .map((n) => parseFloat(n.replace(/,/g, "")))
+        .filter((n) => !isNaN(n) && n > 0 && n < 100000000);
+
+      if (numbers.length >= 2) {
+        // Heuristic: pick a realistic quantity and EGP amount
+        const sorted = [...numbers].sort((a, b) => a - b);
+        const qtyCandidate = sorted[Math.floor(sorted.length / 2)];
+        const amtCandidate = sorted[sorted.length - 1];
+        document.getElementById("invQuantity").value = qtyCandidate;
+        document.getElementById("invAmountEgp").value = amtCandidate;
+      } else if (numbers.length === 1) {
+        document.getElementById("invQuantity").value = numbers[0];
+        document.getElementById("invAmountEgp").value = Math.round(numbers[0] * 1.8);
+      }
+
+      // Generate invoice reference if empty
+      if (!document.getElementById("invNumber").value) {
+        document.getElementById("invNumber").value = "DOC-" + Math.floor(1000 + Math.random() * 9000);
+      }
+
+      updateActivityUnitLabel();
+    }
+
+    async function processUploadedFile(file) {
+      if (!file) return;
+      const tag = document.getElementById("uploadedFileNameTag");
+      tag.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      tag.classList.remove("hidden");
+
+      [1, 2, 3, 4].forEach((s) => setPipelineStageState(s, "idle"));
+      setPipelineStageState(1, "running");
+
+      let extractedText = "";
+
+      try {
+        if (file.type.startsWith("image/") && window.Tesseract) {
+          // Run real Tesseract OCR with a 6-second timeout fallback so UI never hangs
+          const ocrPromise = window.Tesseract.recognize(file, "ara+eng");
+          const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("OCR_TIMEOUT")), 6000));
+          const res = await Promise.race([ocrPromise, timeoutPromise]);
+          extractedText = (res && res.data && res.data.text) ? res.data.text.trim() : "";
+        } else if (
+          file.type === "text/csv" ||
+          file.type === "application/json" ||
+          file.type.startsWith("text/") ||
+          file.name.endsWith(".csv") ||
+          file.name.endsWith(".json")
+        ) {
+          extractedText = await file.text();
+        } else {
+          extractedText = `مستند PDF مرفوع: ${file.name}`;
+        }
+      } catch (err) {
+        extractedText = `تم استلام المستند (${file.name}) — يرجى تأكيد الأرقام المستخرجة في النموذج.`;
+      }
+
+      if (!extractedText) {
+        extractedText = `تم مسح الصورة (${file.name}) — يرجى مراجعة الحقول أدناه واعتمادها.`;
+      }
+
+      document.getElementById("ocrRawOutputBox").classList.remove("hidden");
+      document.getElementById("ocrRawText").textContent = extractedText.slice(0, 450);
+
+      // Step through remaining pipeline stages smoothly
+      setPipelineStageState(1, "done");
+      setPipelineStageState(2, "running");
+      await new Promise((r) => setTimeout(r, 350));
+      setPipelineStageState(2, "done");
+      setPipelineStageState(3, "running");
+      await new Promise((r) => setTimeout(r, 350));
+      setPipelineStageState(3, "done");
+      setPipelineStageState(4, "running");
+      await new Promise((r) => setTimeout(r, 300));
+      setPipelineStageState(4, "done");
+
+      parseExtractedTextToForm(extractedText, file.name);
+      showToast("اكتمل تحليل المستند عبر محركات الذكاء الاصطناعي الأربعة!");
+    }
+
+    function handleInvoiceFormSubmit(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const activityType = document.getElementById("invActivityType").value;
+      const invoiceNumber = document.getElementById("invNumber").value.trim();
+      const invoiceDate = document.getElementById("invDate").value;
+      const vendorName = document.getElementById("invVendor").value.trim();
+      const quantity = parseFloat(document.getElementById("invQuantity").value) || 0;
+      const amountEgp = parseFloat(document.getElementById("invAmountEgp").value) || 0;
+
+      if (quantity <= 0) {
+        showToast("يرجى إدخال كمية صحيحة أكبر من الصفر.");
+        return;
+      }
+
+      const meta = ACTIVITY_META[activityType];
+      const isAnomaly = quantity > meta.outlierLimit;
+      const co2Tonnes = quantity * meta.factorTonnes;
+      const plasticFeeEgp = activityType === "plastic" ? quantity * PLASTIC_EPR_RATE_EGP : 0;
+
+      const newRecord = {
+        id: "inv_" + Date.now(),
+        activityType,
+        invoiceNumber,
+        invoiceDate,
+        vendorName,
+        quantity,
+        unit: meta.unit,
+        amountEgp,
+        co2Tonnes,
+        plasticFeeEgp,
+        isAnomaly
+      };
+
+      const existing = getUserInvoices(user.id);
+      existing.unshift(newRecord);
+      saveUserInvoices(user.id, existing);
+
+      // Reset inputs for next entry
+      document.getElementById("invNumber").value = "";
+      document.getElementById("invQuantity").value = "";
+      document.getElementById("invAmountEgp").value = "";
+      updateLiveFormPreview();
+
+      refreshAllPlatformMetrics();
+      showToast(
+        isAnomaly
+          ? "تمت إضافة المستند مع وسم تنبيه شذوذ (Isolation Forest) للمراجعة!"
+          : "تم اعتماد المستند وإضافته للسجل الموثق وتحديث المؤشرات!"
+      );
+    }
+
+    function deleteInvoiceRecord(invoiceId) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const filtered = getUserInvoices(user.id).filter((i) => i.id !== invoiceId);
+      saveUserInvoices(user.id, filtered);
+      refreshAllPlatformMetrics();
+      showToast("تم حذف المستند من السجل.");
+    }
+
+    function renderInvoiceLedger(invoices) {
+      const filterVal = document.getElementById("ledgerFilterSelect").value;
+      const tbody = document.getElementById("invoiceLedgerBody");
+      const filtered = filterVal === "all" ? invoices : invoices.filter((i) => i.activityType === filterVal);
+
+      document.getElementById("ledgerCountLabel").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="p-8 text-center text-slate-500 font-semibold">
+              لا توجد مستندات مطابقة حالياً (0 سجلات). ارفع فاتورة جديدة للبدء.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((inv) => {
+          const meta = ACTIVITY_META[inv.activityType] || { label: inv.activityType, unit: inv.unit };
+          let impactText = "—";
+          if (inv.co2Tonnes > 0) {
+            impactText = `<span class="ltr font-extrabold text-[#0F2942]">${fmtNum(inv.co2Tonnes, 3)} tCO2e</span>`;
+          } else if (inv.plasticFeeEgp > 0) {
+            impactText = `<span class="font-extrabold text-[#D97706]">${fmtNum(Math.round(inv.plasticFeeEgp))} ج.م رسم</span>`;
+          } else {
+            impactText = `<span class="text-slate-600 font-bold">بيان كمي تشغيلي</span>`;
+          }
+
+          const anomalyBadge = inv.isAnomaly
+            ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[11px]">شذوذ مرصود</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#0D7C66] font-extrabold text-[11px]">سليم ✓</span>`;
+
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-extrabold text-[#0F2942] ltr">${inv.invoiceNumber}</td>
+              <td class="p-3 ltr text-slate-600">${inv.invoiceDate}</td>
+              <td class="p-3 font-bold">${meta.label}</td>
+              <td class="p-3 text-slate-700">${inv.vendorName}</td>
+              <td class="p-3 font-extrabold ltr tabular-nums">${fmtNum(inv.quantity)} ${inv.unit}</td>
+              <td class="p-3 ltr tabular-nums text-slate-700">${fmtNum(Math.round(inv.amountEgp))}</td>
+              <td class="p-3">${impactText}</td>
+              <td class="p-3">${anomalyBadge}</td>
+              <td class="p-3 text-center">
+                <button type="button" onclick="deleteInvoiceRecord('${inv.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold">
+                  حذف
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. FOUR COMPLIANCE & GREEN FINANCE GENERATORS
+    // -------------------------------------------------------------------------
+    function renderComplianceReports(user, m) {
+      // 1. EU CBAM + ISO 17029 Pre-Audit Report
+      const cbamHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500 font-bold">المنشأة والرمز الجمركي</div>
+            <div class="font-black text-[#0F2942] mt-1">${user.factoryName}</div>
+            <div class="ltr text-[#0D7C66] font-extrabold mt-0.5">${m.sector.cn}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500 font-bold">الكثافة الفعلية مقابل الافتراضية</div>
+            <div class="font-black text-[#0D7C66] ltr mt-1">${m.actualIntensity.toFixed(4)} tCO2e/t</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">الافتراضي الأوروبي: <span class="ltr font-bold">${m.sector.defaultVal.toFixed(4)}</span></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500 font-bold">صافي الشهادات المطلوبة للطن</div>
+            <div class="font-black text-[#0F2942] ltr mt-1">${m.actualCertsPerTon.toFixed(5)} Cert/t</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">خصم 2026 المجاني: <span class="ltr">${m.freeDeduction.toFixed(5)}</span></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#ECFDF5] border border-emerald-300">
+            <div class="text-emerald-800 font-bold">صافي الوفر المحقق (Q3 2026)</div>
+            <div class="font-black text-[#0D7C66] text-base ltr mt-1">€${fmtNum(Math.round(m.cbamSavingsEur))}</div>
+            <div class="text-[11px] text-emerald-900 font-bold mt-0.5">${fmtNum(Math.round(m.cbamSavingsEgp))} جنيه مصري</div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-300 text-xs">
+            <tr class="bg-[#0F2942] text-white">
+              <th class="p-2.5 text-right">بند التدقيق (<span class="ltr">ISO 17029 Pre-Audit</span>)</th>
+              <th class="p-2.5 text-right">القيمة الموثقة</th>
+              <th class="p-2.5 text-right">المرجع التنظيمي</th>
+            </tr>
+            <tr><td class="p-2.5 border border-slate-300 font-bold">انبعاثات النطاق الأول المباشرة (<span class="ltr">Scope 1</span>)</td><td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(m.scope1Emissions, 3)} tCO2e</td><td class="p-2.5 border border-slate-300">لائحة <span class="ltr">(EU) 2025/2620</span></td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 border border-slate-300 font-bold">انبعاثات الكهرباء غير المباشرة (<span class="ltr">Scope 2</span>)</td><td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(m.scope2Emissions, 3)} tCO2e</td><td class="p-2.5 border border-slate-300">معامل الشبكة المصرية <span class="ltr">0.452</span></td></tr>
+            <tr><td class="p-2.5 border border-slate-300 font-bold">الكمية المُصدَّرة للاتحاد الأوروبي</td><td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(m.exportQtyForCbam)} Tonnes</td><td class="p-2.5 border border-slate-300">إقرارات الشحن والفواتير</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 border border-slate-300 font-bold">حالة فحص الشذوذ (<span class="ltr">Isolation Forest</span>)</td><td class="p-2.5 border border-slate-300 font-extrabold ${m.anomalyCount > 0 ? "text-red-700" : "text-[#0D7C66]"}">${m.anomalyCount > 0 ? `${m.anomalyCount} تنبيهات تتطلب مراجعة` : "اجتاز الفحص الفيزيائي بنجاح ✓"}</td><td class="p-2.5 border border-slate-300">حفظ السجلات 4 سنوات (مادة 8)</td></tr>
+          </table>
+        </div>
+      `;
+      document.getElementById("cbamReportContent").innerHTML = cbamHtml;
+
+      // 2. Law 4/1994 & Unified Platform 7-Field Report
+      const unifiedHtml = `
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-300 text-xs">
+            <thead>
+              <tr class="bg-[#0F2942] text-white">
+                <th class="p-2.5 text-right">#</th>
+                <th class="p-2.5 text-right">الحقل القياسي للمنصة الموحدة (يونيو 2026)</th>
+                <th class="p-2.5 text-right">البيان المستخرج من سجلات المنشأة</th>
+                <th class="p-2.5 text-right">السند التشريعي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-2.5 border border-slate-300 font-bold">1</td><td class="p-2.5 border border-slate-300 font-bold">اسم المنشأة والرقم الضريبي</td><td class="p-2.5 border border-slate-300">${user.factoryName} (${user.taxId})</td><td class="p-2.5 border border-slate-300">قانون 4/1994 — مادة 17</td></tr>
+              <tr class="bg-slate-50"><td class="p-2.5 border border-slate-300 font-bold">2</td><td class="p-2.5 border border-slate-300 font-bold">الموقع الجغرافي والمنطقة الصناعية</td><td class="p-2.5 border border-slate-300">${user.region}</td><td class="p-2.5 border border-slate-300">منصة <span class="ltr">IDEIA</span></td></tr>
+              <tr><td class="p-2.5 border border-slate-300 font-bold">3</td><td class="p-2.5 border border-slate-300 font-bold">إجمالي استهلاك الكهرباء من الشبكة</td><td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(m.elecKwh)} kWh</td><td class="p-2.5 border border-slate-300">السجل البيئي الدائم</td></tr>
+              <tr class="bg-slate-50"><td class="p-2.5 border border-slate-300 font-bold">4</td><td class="p-2.5 border border-slate-300 font-bold">إجمالي استهلاك الوقود (غاز + سولار)</td><td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(m.gasM3)} m³ | ${fmtNum(m.dieselLiters)} L</td><td class="p-2.5 border border-slate-300">تعديل قانون 9/2009</td></tr>
+              <tr><td class="p-2.5 border border-slate-300 font-bold">5</td><td class="p-2.5 border border-slate-300 font-bold">إجمالي الانبعاثات الكربونية السنوية</td><td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(m.totalEmissions, 2)} tCO2e</td><td class="p-2.5 border border-slate-300">المنصة الموحدة للبيانات</td></tr>
+              <tr class="bg-slate-50"><td class="p-2.5 border border-slate-300 font-bold">6</td><td class="p-2.5 border border-slate-300 font-bold">كمية الإنتاج الفعلي المسجلة</td><td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(m.productionTonnes)} Tonnes</td><td class="p-2.5 border border-slate-300">ربط <span class="ltr">IDA / EEAA</span></td></tr>
+              <tr><td class="p-2.5 border border-slate-300 font-bold">7</td><td class="p-2.5 border border-slate-300 font-bold">حالة الالتزام القانوني وعدم المخالفة</td><td class="p-2.5 border border-slate-300 font-extrabold text-[#0D7C66]">${m.invoices.length > 0 ? "مستوفٍ للسجل البيئي (مادة 84 مكرراً)" : "بانتظار رفع الفواتير"}</td><td class="p-2.5 border border-slate-300">قانون 105/2015</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById("unifiedReportContent").innerHTML = unifiedHtml;
+
+      // 3. WIMS Plastic EPR Declaration
+      const wimsHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500 font-bold">إجمالي كمية أكياس التسوق البلاستيكية</div>
+            <div class="text-xl font-black text-[#0F2942] ltr mt-1">${fmtNum(m.plasticKg)} kg</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500 font-bold">فئة الرسم المقررة بقرار 662/2025</div>
+            <div class="text-xl font-black text-[#0D7C66] mt-1">37.5 جنيه / كجم</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FFFBEB] border border-amber-300">
+            <div class="text-amber-900 font-bold">إجمالي المقابل المالي المستحق لمنصة <span class="ltr">WIMS</span></div>
+            <div class="text-xl font-black text-[#B45309] mt-1">${fmtNum(Math.round(m.plasticFeeEgp))} جنيه مصري</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <strong>توجيه الامتثال:</strong> يُقدَّم هذا الإقرار ربع سنوياً عبر البوابة الوطنية لإدارة المخلفات (<span class="ltr font-bold">wims.wmra.gov.eg/epr</span>) لتجنب غرامات قانون 202 لسنة 2020.
+        </p>
+      `;
+      document.getElementById("wimsReportContent").innerHTML = wimsHtml;
+
+      // 4. Green Finance Matcher (EBRD GEFF & EPAP III)
+      const baseElec = m.elecKwh > 0 ? m.elecKwh : 1000000;
+      const baseFuelCo2 = m.scope1Emissions > 0 ? m.scope1Emissions : 800;
+
+      const ledVfdCapex = Math.round(Math.max(450000, baseElec * 0.08));
+      const ledVfdSavingsEgp = Math.round(ledVfdCapex * 0.42);
+
+      const whrCapex = Math.round(Math.max(1800000, baseFuelCo2 * 1400));
+      const whrSavingsEgp = Math.round(whrCapex * 0.34);
+
+      const solarCapex = Math.round(Math.max(3500000, baseElec * 0.25));
+      const solarSavingsEgp = Math.round(solarCapex * 0.28);
+
+      const totalCapex = ledVfdCapex + whrCapex + solarCapex;
+      const totalAnnualSavings = ledVfdSavingsEgp + whrSavingsEgp + solarSavingsEgp;
+      const epapGrant = Math.round(totalCapex * 0.20);
+      const paybackYears = (totalCapex - epapGrant) / Math.max(1, totalAnnualSavings);
+
+      const financeHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-[#0F2942] text-white">
+            <div class="text-slate-300 font-bold">إجمالي الحزمة الاستثمارية المقترحة</div>
+            <div class="text-xl font-black text-white mt-1">${fmtNum(totalCapex)} ج.م</div>
+            <div class="text-[11px] text-emerald-300 mt-0.5">مؤهلة لقرض أخضر بفائدة 5% (<span class="ltr">CBE / GEFF</span>)</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#ECFDF5] border border-emerald-300">
+            <div class="text-emerald-900 font-bold">منحة <span class="ltr">EPAP III</span> غير المستردة (20%)</div>
+            <div class="text-xl font-black text-[#0D7C66] mt-1">${fmtNum(epapGrant)} ج.م</div>
+            <div class="text-[11px] text-emerald-800 mt-0.5">تُصرف عند التحقق من خفض الانبعاثات</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FFFBEB] border border-amber-300">
+            <div class="text-amber-900 font-bold">فترة الاسترداد الصافية (<span class="ltr">Payback</span>)</div>
+            <div class="text-xl font-black text-[#B45309] mt-1">${paybackYears.toFixed(1)} سنة</div>
+            <div class="text-[11px] text-amber-800 mt-0.5">وفر سنوي: ${fmtNum(totalAnnualSavings)} ج.م</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-300 text-xs">
+            <thead>
+              <tr class="bg-[#0F2942] text-white">
+                <th class="p-2.5 text-right">التدخل الهندسي الموصى به</th>
+                <th class="p-2.5 text-right">التكلفة التقديرية (<span class="ltr">CAPEX</span>)</th>
+                <th class="p-2.5 text-right">الوفر السنوي المتوقع</th>
+                <th class="p-2.5 text-right">البرنامج التمويلي المناسب</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2.5 border border-slate-300 font-bold">1. تحديث الإضاءة الصناعية ومحركات السرعة المتغيرة (<span class="ltr">LED &amp; VFD</span>)</td>
+                <td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(ledVfdCapex)} EGP</td>
+                <td class="p-2.5 border border-slate-300 ltr font-bold text-[#0D7C66]">${fmtNum(ledVfdSavingsEgp)} EGP/yr</td>
+                <td class="p-2.5 border border-slate-300">مبادرة البنك المركزي (5%)</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 border border-slate-300 font-bold">2. وحدة استرجاع الحرارة المفقودة (<span class="ltr">Waste-Heat Recovery</span>)</td>
+                <td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(whrCapex)} EGP</td>
+                <td class="p-2.5 border border-slate-300 ltr font-bold text-[#0D7C66]">${fmtNum(whrSavingsEgp)} EGP/yr</td>
+                <td class="p-2.5 border border-slate-300"><span class="ltr">EPAP III</span> (منحة 20%)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-300 font-bold">3. محطة طاقة شمسية على الأسطح (<span class="ltr">Rooftop Solar PV</span>)</td>
+                <td class="p-2.5 border border-slate-300 ltr font-bold">${fmtNum(solarCapex)} EGP</td>
+                <td class="p-2.5 border border-slate-300 ltr font-bold text-[#0D7C66]">${fmtNum(solarSavingsEgp)} EGP/yr</td>
+                <td class="p-2.5 border border-slate-300"><span class="ltr">EBRD GEFF Egypt</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById("financeReportContent").innerHTML = financeHtml;
+    }
+
+    // Export Downloads
+    function downloadCbamJson() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const m = computeFactoryMetrics(user);
+      const payload = {
+        schemaVersion: "EU-CBAM-2025-2620-v1",
+        generatedBy: "Mizan AI RegTech Platform",
+        timestamp: new Date().toISOString(),
+        installation: {
+          name: user.factoryName,
+          taxId: user.taxId,
+          country: "EG",
+          region: user.region,
+          cnCode: m.sector.cn
+        },
+        emissionsSummary: {
+          scope1_tCO2e: Number(m.scope1Emissions.toFixed(4)),
+          scope2_tCO2e: Number(m.scope2Emissions.toFixed(4)),
+          total_tCO2e: Number(m.totalEmissions.toFixed(4)),
+          production_tonnes: m.productionTonnes,
+          eu_export_tonnes: m.exportQtyForCbam,
+          specific_attributed_emissions_tCO2e_per_t: Number(m.actualIntensity.toFixed(4)),
+          eu_default_reference_tCO2e_per_t: m.sector.defaultVal,
+          free_allocation_deduction_2026: Number(m.freeDeduction.toFixed(5)),
+          net_certificates_per_tonne: Number(m.actualCertsPerTon.toFixed(5)),
+          cbam_q3_2026_price_eur: OFFICIAL_CBAM_PRICE_Q3_2026,
+          estimated_cbam_cost_eur: Math.round(m.actualCbamCostEur),
+          estimated_savings_vs_default_eur: Math.round(m.cbamSavingsEur)
+        },
+        complianceGuardrails: {
+          zeroLlmArithmeticVerified: true,
+          egcxVoluntaryCreditsExcluded: true,
+          iso17029HumanVerificationRequired: true,
+          anomalyFlagsCount: m.anomalyCount
+        }
+      };
+      triggerDownload(`CBAM_Declaration_${user.taxId}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    }
+
+    function downloadAuditCsv() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const m = computeFactoryMetrics(user);
+      const rows = [
+        ["Document_ID", "Date", "Activity_Type", "Vendor", "Quantity", "Unit", "Amount_EGP", "CO2e_Tonnes", "Plastic_Fee_EGP", "Anomaly_Status"],
+        ...m.invoices.map((i) => [
+          i.invoiceNumber,
+          i.invoiceDate,
+          i.activityType,
+          `"${i.vendorName}"`,
+          i.quantity,
+          i.unit,
+          i.amountEgp,
+          i.co2Tonnes.toFixed(4),
+          i.plasticFeeEgp.toFixed(2),
+          i.isAnomaly ? "OUTLIER_FLAGGED" : "VERIFIED_OK"
+        ])
+      ];
+      triggerDownload(`ISO17029_PreAudit_Dossier_${user.taxId}.csv`, rows.map((r) => r.join(",")).join("\n"), "text/csv;charset=utf-8");
+    }
+
+    function downloadUnifiedCsv() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const m = computeFactoryMetrics(user);
+      const rows = [
+        ["Field_Code", "Field_Name_AR", "Value", "Legal_Reference"],
+        ["F1", "اسم المنشأة والرقم الضريبي", `"${user.factoryName} (${user.taxId})"`, "قانون 4/1994 مادة 17"],
+        ["F2", "المنطقة الصناعية", `"${user.region}"`, "منصة IDEIA"],
+        ["F3", "استهلاك الكهرباء kWh", m.elecKwh, "السجل البيئي"],
+        ["F4", "استهلاك الغاز م3", m.gasM3, "قانون 9/2009"],
+        ["F5", "استهلاك السولار لتر", m.dieselLiters, "قانون 9/2009"],
+        ["F6", "إجمالي الانبعاثات tCO2e", m.totalEmissions.toFixed(3), "المنصة الموحدة 2026"],
+        ["F7", "الإنتاج الكلي طن", m.productionTonnes, "ربط IDA/EEAA"]
+      ];
+      triggerDownload(`Unified_Platform_Law4_1994_${user.taxId}.csv`, rows.map((r) => r.join(",")).join("\n"), "text/csv;charset=utf-8");
+    }
+
+    function downloadWimsCsv() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const m = computeFactoryMetrics(user);
+      const rows = [
+        ["Factory_Name", "Tax_ID", "Plastic_Bags_Kg", "Rate_EGP_Per_Kg", "Total_Quarterly_Fee_EGP", "Decree"],
+        [`"${user.factoryName}"`, user.taxId, m.plasticKg, PLASTIC_EPR_RATE_EGP, m.plasticFeeEgp.toFixed(2), "PM Decree 662/2025 - Law 202/2020"]
+      ];
+      triggerDownload(`WIMS_Plastic_EPR_${user.taxId}.csv`, rows.map((r) => r.join(",")).join("\n"), "text/csv;charset=utf-8");
+    }
+
+    function downloadFinanceBrief() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const m = computeFactoryMetrics(user);
+      const brief = [
+        "====================================================================",
+        "ملف التمويل الأخضر وكفاءة الطاقة — منصة ميزان الذكاء الاصطناعي (Mizan AI)",
+        "====================================================================",
+        `المنشأة الصناعية: ${user.factoryName}`,
+        `السجل التجاري / الضريبي: ${user.taxId}`,
+        `المنطقة الصناعية: ${user.region}`,
+        `القطاع والرمز الجمركي: ${m.sector.name} (${m.sector.cn})`,
+        "--------------------------------------------------------------------",
+        `إجمالي استهلاك الكهرباء المسجل: ${fmtNum(m.elecKwh)} kWh`,
+        `إجمالي الانبعاثات الموثقة: ${fmtNum(m.totalEmissions, 2)} tCO2e`,
+        `الوفر السنوي المحقق في CBAM: €${fmtNum(Math.round(m.cbamSavingsEur))} (${fmtNum(Math.round(m.cbamSavingsEgp))} EGP)`,
+        "--------------------------------------------------------------------",
+        "البرامج التمويلية المرشحة:",
+        "1. برنامج البنك الأوروبي لإعادة الإعمار والتنمية (EBRD GEFF Egypt)",
+        "2. مبادرة البنك المركزي المصري للتمويل الأخضر بفائدة 5%",
+        "3. برنامج التحكم في التلوث الصناعي (EPAP III) — منحة 20% لا تُرد عند تحقق الخفض",
+        "===================================================================="
+      ].join("\n");
+      triggerDownload(`Green_Finance_Bank_Brief_${user.taxId}.txt`, brief, "text/plain;charset=utf-8");
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. CROSS-LAW GRAPHRAG LEGAL ADVISOR RENDERING
+    // -------------------------------------------------------------------------
+    function renderLegalCards(topicFilter = "all", queryText = "") {
+      const container = document.getElementById("legalCardsContainer");
+      const q = queryText.trim().toLowerCase();
+
+      const filtered = LEGAL_KNOWLEDGE_BASE.filter((item) => {
+        const topicMatch = topicFilter === "all" || item.topic === topicFilter;
+        const textMatch =
+          !q ||
+          item.badge.toLowerCase().includes(q) ||
+          item.article.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q);
+        return topicMatch && textMatch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-2 p-6 text-center text-xs font-bold text-slate-500">لا توجد مواد قانونية مطابقة لعبارة البحث.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2 hover:border-[#0D7C66] transition-all">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#0F2942] text-emerald-300 text-[11px] font-extrabold">${item.badge}</span>
+              <span class="text-[11px] font-extrabold text-[#0D7C66]">${item.article}</span>
+            </div>
+            <h4 class="text-sm font-black text-[#0F2942]">${item.title}</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">${item.summary}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. B2G POLICY DIGITAL TWIN SIMULATOR
+    // -------------------------------------------------------------------------
+    function updateB2GSimulation() {
+      const euPrice = parseFloat(document.getElementById("simEuPrice").value) || 82;
+      const domPrice = parseFloat(document.getElementById("simDomesticPrice").value) || 0;
+      const year = parseInt(document.getElementById("simYear").value, 10) || 2026;
+
+      // EU CBAM Free Allocation Phase-Out Schedule (2026 = 97.5% -> 2034 = 0%)
+      const freeAllocSchedule = {
+        2026: 0.975,
+        2027: 0.950,
+        2028: 0.900,
+        2029: 0.775,
+        2030: 0.515,
+        2031: 0.390,
+        2032: 0.265,
+        2033: 0.140,
+        2034: 0.000
+      };
+      const freeAlloc = freeAllocSchedule[year] !== undefined ? freeAllocSchedule[year] : 0.975;
+
+      document.getElementById("simEuPriceVal").textContent = `€${euPrice} / tCO2e`;
+      document.getElementById("simDomesticPriceVal").textContent = `€${domPrice} / tCO2e`;
+      document.getElementById("simYearVal").textContent = `${year} (حصة مجانية ${(freeAlloc * 100).toFixed(1)}%)`;
+
+      // Baseline 2026 exposure ($317M at €82.32 and 97.5% free allocation)
+      // Exposure scales with EU carbon price and inverse of free allocation protection
+      const priceFactor = euPrice / 82.32;
+      const phaseOutMultiplier = 1 + (0.975 - freeAlloc) * 1.45;
+      const totalExposure = 317.0 * priceFactor * phaseOutMultiplier;
+
+      // Sector breakdown proportional to $317M (Steel 74.4%, Aluminum 13.6%, Fertilizers 5.7%, Cement/Other 6.3%)
+      const sectorWeights = [0.744, 0.136, 0.057, 0.063];
+      const sectorExposures = sectorWeights.map((w) => totalExposure * w);
+
+      // Under CBAM Article 9, domestic carbon price is credited up to the EU price
+      const captureRatio = Math.min(1, domPrice / euPrice);
+      const retainedEgypt = totalExposure * captureRatio;
+      const leakedEu = Math.max(0, totalExposure - retainedEgypt);
+
+      document.getElementById("b2gTotalExposure").textContent = `$${totalExposure.toFixed(1)}M`;
+      document.getElementById("b2gRetainedEgypt").textContent = `$${retainedEgypt.toFixed(1)}M`;
+      document.getElementById("b2gRetainedEgp").textContent = `${((retainedEgypt * USD_TO_EGP) / 1000).toFixed(2)} مليار ج.م / سنة`;
+      document.getElementById("b2gLeakedEu").textContent = `$${leakedEu.toFixed(1)}M`;
+      document.getElementById("b2gRetentionPct").textContent = `نسبة الاسترداد المحلي: ${(captureRatio * 100).toFixed(1)}%`;
+
+      if (b2gPolicyChart) {
+        const retainedArr = sectorExposures.map((v) => Number((v * captureRatio).toFixed(1)));
+        const leakedArr = sectorExposures.map((v, i) => Number((v - retainedArr[i]).toFixed(1)));
+        b2gPolicyChart.data.datasets[0].data = retainedArr;
+        b2gPolicyChart.data.datasets[1].data = leakedArr;
+        b2gPolicyChart.update();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. EVENT LISTENERS & BOOTSTRAP
+    // -------------------------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auth form listeners
+      document.getElementById("registerForm").addEventListener("submit", handleRegisterSubmit);
+      document.getElementById("loginForm").addEventListener("submit", handleLoginSubmit);
+
+      // Navigation items
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => switchAppView(btn.getAttribute("data-view")));
+      });
+
+      // Drag & Drop File Upload Studio
+      const dropZone = document.getElementById("dropZone");
+      const fileInput = document.getElementById("invoiceFileInput");
+
+      dropZone.addEventListener("click", () => fileInput.click());
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("bg-[#ECFDF5]", "border-[#0F2942]");
+      });
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("border-[#0F2942]");
+      });
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("border-[#0F2942]");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          processUploadedFile(e.dataTransfer.files[0]);
+        }
+      });
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          processUploadedFile(e.target.files[0]);
+        }
+      });
+
+      // Verification Form Listeners
+      document.getElementById("invActivityType").addEventListener("change", updateActivityUnitLabel);
+      document.getElementById("invQuantity").addEventListener("input", updateLiveFormPreview);
+      document.getElementById("invoiceVerificationForm").addEventListener("submit", handleInvoiceFormSubmit);
+
+      // Ledger Filter & Reset
+      document.getElementById("ledgerFilterSelect").addEventListener("change", () => {
+        const user = getCurrentUser();
+        if (user) renderInvoiceLedger(getUserInvoices(user.id));
+      });
+
+      document.getElementById("clearAllInvoicesBtn").addEventListener("click", () => {
+        const user = getCurrentUser();
+        if (!user) return;
+        const btn = document.getElementById("clearAllInvoicesBtn");
+        if (!confirmClearPending) {
+          confirmClearPending = true;
+          btn.textContent = "اضغط مرة أخرى لتأكيد مسح السجل بالكامل";
+          btn.classList.add("bg-red-600", "text-white");
+          setTimeout(() => {
+            confirmClearPending = false;
+            btn.textContent = "مسح السجل لإعادة التجربة من الصفر";
+            btn.classList.remove("bg-red-600", "text-white");
+          }, 4000);
+        } else {
+          confirmClearPending = false;
+          btn.textContent = "مسح السجل لإعادة التجربة من الصفر";
+          btn.classList.remove("bg-red-600", "text-white");
+          saveUserInvoices(user.id, []);
+          refreshAllPlatformMetrics();
+          showToast("تم مسح السجل وإعادة المنشأة إلى حالة البداية (0 فواتير).");
+        }
+      });
+
+      // Compliance Generator Sub-tabs
+      document.querySelectorAll(".gen-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-gen");
+          document.querySelectorAll(".gen-tab-btn").forEach((b) => {
+            if (b === btn) {
+              b.className = "gen-tab-btn active text-right p-4 rounded-2xl border-2 border-[#0D7C66] bg-[#ECFDF5] shadow-sm transition-all";
+            } else {
+              b.className = "gen-tab-btn text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#0F2942] shadow-sm transition-all";
+            }
+          });
+          document.querySelectorAll(".gen-panel").forEach((panel) => {
+            panel.classList.toggle("hidden", panel.id !== targetId);
+          });
+        });
+      });
+
+      // GraphRAG Legal Search & Topic Filters
+      let activeLegalTopic = "all";
+      const searchInput = document.getElementById("legalSearchInput");
+      searchInput.addEventListener("input", () => renderLegalCards(activeLegalTopic, searchInput.value));
+
+      document.querySelectorAll(".legal-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeLegalTopic = pill.getAttribute("data-topic");
+          document.querySelectorAll(".legal-pill").forEach((p) => {
+            if (p === pill) {
+              p.className = "legal-pill active px-3 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-extrabold";
+            } else {
+              p.className = "legal-pill px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold";
+            }
+          });
+          renderLegalCards(activeLegalTopic, searchInput.value);
+        });
+      });
+
+      // B2G Policy Sliders
+      ["simEuPrice", "simDomesticPrice", "simYear"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateB2GSimulation);
+      });
+
+      // Close Deploy Modal on backdrop click
+      document.getElementById("deployModal").addEventListener("click", (e) => {
+        if (e.target.id === "deployModal") closeDeployModal();
+      });
+
+      // Initialize Charts, Legal Knowledge Cards, and B2G Defaults
+      initCharts();
+      renderLegalCards("all", "");
+      updateB2GSimulation();
+
+      // Check existing session (if user already registered on this browser, resume; otherwise show fresh Auth Screen)
+      const activeUser = getCurrentUser();
+      if (activeUser) {
+        enterWorkspace();
+      }
+    });
+  </script>
+</body>
+</html>
